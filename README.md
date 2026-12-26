@@ -32,7 +32,7 @@ With the server above running, Node, and Playwright installed:
 
 ## Still to decide or do
 
-- Change the printing page to three choices: home, Staples (recommended), Walmart. Remove Snapfish.
+- Choose what the printing page offers. Get a real Staples quote first.
 - Redraw the characters in the care book look, one whole family at a time.
 - Match story pictures to the words better. The girl has fewer scenes than the boy.
 - The words change for toddlers only. Ages 4 to 6 and 7 and up read the same.
