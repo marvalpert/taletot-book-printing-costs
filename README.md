@@ -8,7 +8,7 @@ By Marv Alpert. Live at https://caregiversinfo.com/kidsbook/
   pictures are packed into `app/pics/` and it allows 50 books a day instead of 1.
 - `samples/` shows every page of three finished books, with made-up children.
 - `PRINTING-COSTS.md` compares printers and prices.
-- `art/` has the care book look and older drawings. The app does not use them.
+- `art/cast/` has the cast sheets. The rest of `art/` is older drawings the app does not use.
 - `tests/every-book.js` builds every story with every child.
 
 Older versions of the app are in this repository's history.
@@ -18,6 +18,13 @@ Older versions of the app are in this repository's history.
 23 children, 3 animals, and moms, dads, grandmas, grandpas, brothers and sisters from many
 backgrounds. Each child was painted once in ten poses, and pages are put together from those
 paintings. So a child is the same child on every page, and nothing is redrawn.
+
+Marv's cast sheets are the reference for how everyone looks. Use these people, and do not redraw
+or replace them:
+
+- `art/cast/18-families.jpg`: 18 families, each with seven children ages 2 to 8, a teen, an aunt or
+  uncle, Mom, Dad, Grandma and Grandpa.
+- `art/cast/7-families.jpg`: 7 more families, with children ages 2 and 5, parents and grandparents.
 
 ## Open it
 
