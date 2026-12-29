@@ -25,6 +25,8 @@ or replace them:
 - `art/cast/18-families.jpg`: 18 families, each with seven children ages 2 to 8, a teen, an aunt or
   uncle, Mom, Dad, Grandma and Grandpa.
 - `art/cast/7-families.jpg`: 7 more families, with children ages 2 and 5, parents and grandparents.
+- `art/cast/32-more-backgrounds.jpg`: a girl and a boy from each of 32 more backgrounds, made from the app's own pictures.
+- `art/cast/story-stars.jpg`: the 23 children who can star in a book, and Bunny, Bear and Owl.
 
 ## Open it
 
