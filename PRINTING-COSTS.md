@@ -8,7 +8,7 @@ Nothing was ordered and no checkout was tested. Prices are before tax and can ch
 | Home printer | 8.5 x 11 | Free, apart from paper and ink | Staple the left side |
 | Staples | 8.5 x 11 | $16.40 or more (estimate) | 20 color copies, stapled, store pickup |
 | Walmart | 8 x 8 | $13 to $15 | Softcover |
-| Walmart | 8 x 11 | $19 | Softcover, mailed, postage listed as $0 |
+| **Walmart** | 8 x 11 | **$19** | Softcover, mailed, shipping may be extra under $35 |
 | Walgreens | 8 x 8 | $22 | Softcover |
 | CVS | 8.5 x 11 | $30 | Photo book, same-day pickup at many stores |
 
@@ -16,13 +16,13 @@ FreePrints offers a free small book (5 x 7 or 6 x 6) once a month, with postage 
 Snapfish's 8 x 11 hardcover was $11.99 plus about $8.99 postage, on a sale ending
 December 31, 2026. The regular price was $44.99.
 
-**Staples price not confirmed.** Staples lists color copies from $0.82 a page, so 20 pages come to
-$16.40 before stapling, heavier paper and tax. An earlier version of this page said $12. That used
-the booklet price of $4.04 for every 8 color pages, which probably does not cover a full 8.5 x 11
-book. Get a real quote before showing any Staples price to families.
+**What TaleTot offers now: Walmart, or print at home.** Walmart makes a real softcover book and
+mails it. Its "Autofill By Name" fills the 20 inside pages, so a family places only the two cover
+pictures by hand. Shipping may be extra on orders under $35, so check the total.
 
-Staples is still the easiest, because it takes the whole PDF. At Walmart, a family has to place all
-20 pictures one at a time.
+**Staples was considered.** Its price is not confirmed. Color copies start at $0.82 a page, or $16.40
+for 20 pages before binding and tax. An earlier version of this page said $12, which was wrong.
+Staples also lists spiral, comb and glued binding.
 
 **Decided:** families order and pay the store themselves. No profit, and no money is collected.
 Peecho, which prints and mails to order, was considered and left out.

@@ -1,4 +1,4 @@
-/* TaleTot: the 16 stories and the tips for grown-ups */
+/* TaleTot: the 18 stories and the tips for grown-ups */
 "use strict";
 
 /* ================= STORY LIBRARY ================= */
@@ -397,6 +397,51 @@ STORIES["saying-sorry"] = { title: "Saying Sorry and Making It Right", note: {
     "Goodnight, {name}. Tomorrow is a brand-new day."
   ] };
 
+STORIES["new-baby"] = { title: "Still Special: A Story About a New Baby", note: {
+  lesson: "Love is not a pie that runs out. A child can be jealous of a baby and love the baby, too.",
+  talk: "Ask: “What is fun about the baby? What is hard?” Welcome the hard answers. “Sometimes you wish it was just us. That makes sense.”",
+  practice: "Give your child ten minutes alone with you every day. Let them choose the game, and give that time a special name.",
+  deal: "Try not to blame the baby. Say “My hands are full. I'll come in two minutes,” instead of “I can't, the baby needs me.” Praise gentle hands the moment you see them. Going back to baby talk or accidents is common for a while, so stay calm. Never leave a young child alone with a baby." },
+  beats: [
+    "{name} has big news. There is a new baby in the family!",
+    "The baby is very small, and the baby is very loud.",
+    "Everyone wants to see the baby.",
+    "“Play with me!” says {name}. But the baby needs a new diaper.",
+    "{name} feels a hot, grumpy feeling inside.",
+    "“Do you still love me?” asks {name}.",
+    "{family} says, “I love you just as much as ever. Love grows.”",
+    "“You can feel jealous. You can tell me anytime.”",
+    "{name} takes a slow, deep breath.",
+    "Now it is special time, just for {name}. What will we play?",
+    "They build a tower, and nobody has to hurry.",
+    "Later, {name} sings the baby a quiet little song.",
+    "“You used such a soft voice,” says {family}. “Thank you.”",
+    "The baby is new. {name} is still {name}, and still so loved.",
+    "Goodnight, baby. Goodnight, {name}."
+  ] };
+STORIES["screen-time"] = { title: "When Screen Time Is Over", note: {
+  lesson: "Stopping something fun is hard for everyone. It gets easier when the ending is the same every time.",
+  talk: "Ask: “What does your body feel like when the screen goes off?” Then make a list together of things that are fun without one.",
+  practice: "Practice the ending when nobody is upset: a warning, a goodbye, and a choice of what comes next.",
+  deal: "Decide the limit before the screen goes on, and say it out loud. Give a warning near the end, then follow through every time. If crying earns more minutes, crying will grow. Offer two choices for what comes next. Put your own phone away too, because children copy what we do." },
+  beats: [
+    "{name} is watching a favorite show.",
+    "“Two more minutes,” says {family}.",
+    "The show is so good! {name} does not want it to end.",
+    "“Time is up. Let's say goodbye to the screen.”",
+    "“No! One more!” {name} feels very mad.",
+    "{family} says, “It is hard to stop something fun.”",
+    "“The screen is all done for today. I will help you.”",
+    "{name} breathes in, and breathes out.",
+    "“Bye-bye, screen!” Click. {name} did it!",
+    "Now what? Blocks or puzzles? {name} gets to choose.",
+    "Up, up, up goes a tower as tall as a castle.",
+    "Outside, there are clouds to look at and games to play.",
+    "“You turned it off, even though it was hard,” says {family}.",
+    "{name} feels proud. There is so much to do!",
+    "Goodnight, screen. Goodnight, {name}."
+  ] };
+
 /* One-line versions of the eight ideas, for the printed book. */
 var PRINCIPLES_SHORT = [
   ["Be consistent.", "Same words, same follow-through, from every grown-up."],
@@ -450,6 +495,12 @@ var TODDLER = {
     "{name} is going to the dentist!", "Brush, brush, brush!", "{name} feels a little scared. That's okay.", "“What will we do?” asks {name}.", "{family} says, “The dentist counts your teeth.”", "Open wide! One, two, three!", "Open wide, Teddy!", "Bye-bye, house! Time to go.", "“Hello, {name}!” “Hello!”", "The chair goes up, up, up!", "Breathe in. Breathe out.", "Open wide! Count the teeth!", "All done! {name} did it!", "“You were so brave, {name}!”", "Night-night, teeth. Night-night, {name}."],
   "first-day": [
     "{name} is going to school!", "Bag on. Shoes on. Let's go!", "{name} feels happy. {name} feels shy.", "{family} says, “That's okay.”", "Big hug! Bye-bye!", "{family} will come back.", "“Hello, {name}!” says the teacher.", "Look! Blocks and puzzles!", "“Play with me!” says {name}.", "Up, up, up goes the tower!", "Miss home? Breathe in. Breathe out.", "“Me! Me!” {name} knows!", "Look! {family} came back!", "{name} has a new friend.", "Night-night, school. Night-night, {name}."],
+  "new-baby": [
+    "A new baby! Hello, baby!", "Waa, waa! The baby is loud.", "Everyone looks at the baby.", "“Play with me!” says {name}.", "{name} feels mad. {name} feels sad.", "“Do you love me?” asks {name}.", "“Yes, yes, yes!” says {family}.", "“You can tell me how you feel.”", "Breathe in. Breathe out.", "Now it is {name}'s special time!", "Up, up, up goes the tower.", "Shh! {name} sings to the baby.", "Soft voice. Good job, {name}!", "We love the baby. We love {name}!", "Night-night, baby. Night-night, {name}."
+  ],
+  "screen-time": [
+    "{name} likes the show.", "“Almost done,” says {family}.", "Oh no! {name} wants more.", "“All done. Bye-bye, screen!”", "“No, no, no!” {name} is mad.", "“It is hard to stop,” says {family}.", "“I will help you.”", "Breathe in. Breathe out.", "Click! Bye-bye, screen!", "Blocks or puzzles? {name} picks!", "Up, up, up! So tall!", "Let's go outside!", "“You did it, {name}!”", "Hooray for {name}!", "Night-night, screen. Night-night, {name}."
+  ],
   "saying-sorry": [
     "{name} and a friend build a tower.", "“Mine!” “No, mine!”", "Crash! It all falls down.", "The friend is sad. {name} is sad.", "It is hard to say sorry.", "Breathe in. Breathe out.", "“Can you help?” asks {family}.", "“I'm sorry,” says {name}.", "“Let's build it again!”", "One block. Two blocks. Up, up, up!", "Your turn. My turn.", "“Thank you!” says the friend.", "{name} feels happy now.", "Oops! We can fix it.", "Night-night, {name}. Night-night, friend."]
 };

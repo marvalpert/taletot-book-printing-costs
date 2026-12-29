@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TaleTot: free picture books starring your child</title>
-    <meta name="claude:search" content="A free children's picture book maker. A parent enters a child's name, picks one of 16 stories, and gets a 20-page illustrated book to read and print. Bright yellow page with storybook art." />
+    <meta name="claude:search" content="A free children's picture book maker. A parent enters a child's name, picks one of 18 stories, and gets a 20-page illustrated book to read and print. Bright yellow page with storybook art." />
     <meta name="description" content="Make a free 20-page picture book with your child's name in it. Stories for bedtime, big feelings, the dentist, and a grandparent who forgets. By Marv Alpert." />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://caregiversinfo.com/kidsbook/" />
@@ -42,7 +42,7 @@
           <div class="how">
             <h3>How it works</h3>
             <ol><li><strong>Tell us about your child.</strong> A first name is enough. No photo needed.*</li>
-            <li><strong>Pick a story.</strong> There are 16, or type your own idea.</li>
+            <li><strong>Pick a story.</strong> There are 18, or type your own idea.</li>
             <li><strong>Read it and print it.</strong> Each book ends with tips for&nbsp;grown-ups.</li></ol>
             <p class="welcome-small photo-star">* Want the book to look more like your child? You can use a photo as your guide. We never store it.</p>
           </div>
@@ -334,6 +334,8 @@
             <select id="storyTopic">
               <optgroup label="Hard Moments &amp; New Things">
                 <option value="memory-loss">When a Grandparent Forgets (Memory Loss)</option>
+                <option value="new-baby">A New Baby &amp; Sibling Jealousy</option>
+                <option value="screen-time">When Screen Time Is Over</option>
                 <option value="dentist">A Visit to the Dentist</option>
                 <option value="first-day">The First Day of School</option>
                 <option value="saying-sorry">Saying Sorry &amp; Making It Right</option>
@@ -451,42 +453,41 @@
 
         <div class="export-box" id="printBox">
           <h3>Print your book</h3>
-          <p>First pick a page size. Then print it at home for free, or let a store make it.</p>
+          <div class="walmart">
+            <h4>🛒 A big, bright book from Walmart</h4>
+            <p class="price">8 × 11 softcover, from $18.96 for 20&nbsp;pages</p>
+            <p>The pictures go right to the edge, and the words are big. Walmart mails it to&nbsp;you.</p>
+            <ol>
+              <li>A computer is easiest. Download your pictures with the button below, then open the zip&nbsp;file.</li>
+              <li>Open the <a href="https://photos3.walmart.com/category/113-photo-books?product=186-8x11-soft-cover-photo-book&amp;design_code=standard.fullphoto" target="_blank" rel="noopener">Walmart 8 × 11 book</a>. If you see it, tap <strong>Create&nbsp;Now</strong>.</li>
+              <li>Tap <strong>Upload Photos</strong> and pick all 22&nbsp;pictures.</li>
+              <li>Scroll down under your pictures. Tap <strong>Autofill your project</strong>, choose <strong>Autofill By Name</strong>, then tap <strong>Proceed</strong>. Your pages fill in by&nbsp;themselves.</li>
+              <li>Drag the last two pictures onto the cover: <strong>21</strong> on the left, <strong>22</strong> on the&nbsp;right.</li>
+              <li>Tap <strong>Next</strong>, look at every page, then add it to your&nbsp;cart.</li>
+            </ol>
+            <button class="btn teal wide-btn" type="button" id="photoZipBtn">⬇ Download my Walmart&nbsp;pictures</button>
+            <p><strong>Save the zip file.</strong> You can use it to order more copies later. We don't keep your&nbsp;book.</p>
+            <p class="field-hint">Shipping is extra on orders under $35. Price checked December 24, 2026, so check the total before you&nbsp;pay.</p>
+          </div>
+          <p id="saveStatus" role="status" aria-live="polite"></p>
 
+          <h4 class="home-title">🖨 Or print it at home, free</h4>
+          <p>Print in color. Bright white 32 lb paper looks best. Staple the left&nbsp;side.</p>
           <div class="size-row" role="radiogroup" aria-label="Page size">
             <label class="size-card"><input type="radio" name="pageSize" value="border" checked />
               <span class="sheet"><span class="inner"></span></span>
               <strong>White border</strong><span>8 × 10 on letter paper. Best for home printers.</span></label>
             <label class="size-card"><input type="radio" name="pageSize" value="full" />
               <span class="sheet"><span class="inner full"></span></span>
-              <strong>Color to the edge</strong><span>Full 8.5 × 11. Best for a print shop.</span></label>
+              <strong>Color to the edge</strong><span>Full 8.5 × 11. Needs a printer that prints to the&nbsp;edge.</span></label>
           </div>
 
-          <button class="btn teal wide-btn" type="button" id="pdfBookBtn">⬇ Download the whole book (PDF)</button>
+          <button class="btn teal wide-btn" type="button" id="pdfBookBtn">⬇ Download the whole book&nbsp;(PDF)</button>
           <div class="one-page">
             <label class="field-label" for="onePage">Or just one page</label>
             <div class="promo-row"><select id="onePage"></select>
             <button class="btn secondary" type="button" id="pdfPageBtn">⬇ Get this page</button></div>
           </div>
-          <p id="saveStatus" role="status" aria-live="polite"></p>
-
-          <div class="ways">
-            <div class="print-option way-home"><h4>🖨 At home</h4><p class="price">Free</p>
-              <p>Open the PDF and print it in color. Bright white 32 lb paper looks best. Staple the left side.</p></div>
-            <div class="print-option way-shop"><h4>📎 Staples or FedEx Office</h4><p class="price">Ask for the price of 20 color pages</p>
-              <p>Bring the PDF on a USB stick, or upload it at <a href="https://www.staples.com/services/printing/copies-documents-printing/" target="_blank" rel="noopener">staples.com</a> or <a href="https://www.office.fedex.com/default/document-printing" target="_blank" rel="noopener">fedex.com</a>. Ask for color, letter size, stapled on the left.</p></div>
-            <div class="print-option way-hard"><h4>📕 A real hardcover: Snapfish</h4>
-              <p class="price" data-until="2026-12-31">$11.99 plus shipping, code BOOKSDEAL, through December 31, 2026</p>
-              <p>Order an 8 × 11 hardcover photo book at <a href="https://www.snapfish.com/hardcover-photo-book-8x11" target="_blank" rel="noopener">snapfish.com</a>. Look for a coupon first, because the regular price is much higher.</p></div>
-            <div class="print-option way-soft"><h4>🛒 Walmart Photo</h4><p class="price">8 × 11 softcover, from $18.96 for 20 pages</p>
-              <p>Order it at <a href="https://photos3.walmart.com/about/photo-books" target="_blank" rel="noopener">Walmart Photo</a>. It is mailed to your home.</p></div>
-          </div>
-
-          <div class="photo-help">
-            <p><strong>For Snapfish or Walmart:</strong> download the pictures below, open the zip file, and put one picture on each page, in number order. Use page 1 again for the cover.</p>
-            <button class="btn secondary wide-btn" type="button" id="photoZipBtn">⬇ Download the photo-book pictures</button>
-          </div>
-          <p class="field-hint">Prices checked December 24, 2026. They can change, so check the total before you pay.</p>
         </div>
 
         <div class="export-box" id="reviewBox">

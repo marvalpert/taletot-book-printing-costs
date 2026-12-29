@@ -516,6 +516,8 @@ var TOPIC_IMGS = {
   "habits-bedtime":    ["rainbow-wave","parents-hug","bath","pajamas","brush-teeth","brush-teeth","teeth-done","read-chair","teddy","bed-moon","pajamas","tucked-in","sleep-tight","sleep-tight","bed-moon"],
   "school-focus":      ["door-wave","school-desk","calm-breath","proud-star","school-desk","puzzle","read-chair","tie-shoes","highfive","parents-hug","ball","friends","school-desk","door-wave","bed-moon"],
   "school-try":        ["tie-shoes","tie-shoes","feelings-pout","parents-hug","tie-shoes","proud-star","puzzle","blocks-table","proud-star","door-wave","tidy-bin","highfive","dance-clean","calm-breath","bed-moon"],
+  "new-baby":          ["rainbow-wave","parents-hug","listening","play-blocks","feelings-pout","read-chair","parents-hug!","teddy","calm-breath","puzzle","blocks-table","dance-clean","highfive","proud-star","bed-moon"],
+  "screen-time":       ["teddy","listening","dance-clean","door-wave","feelings","listening!","parents-hug","calm-breath","proud-star","puzzle","blocks-table","rainbow-wave","highfive","swing","bed-moon"],
   "memory-loss":       ["parents-hug","play-blocks","listening","door-wave","feelings-pout","read-chair","listening!","teddy","calm-breath","rainbow-wave","blocks-table","proud-star","parents-hug!","highfive","bed-moon"],
   "dentist":           ["rainbow-wave","brush-teeth","feelings-pout","listening","read-chair","teeth-done","teddy","door-wave","friends","school-desk","calm-breath","brush-teeth","proud-star","highfive","bed-moon"],
   "first-day":         ["rainbow-wave","door-wave","feelings-pout","listening","parents-hug","teddy","school-desk","puzzle","friends","blocks-table","calm-breath","school-desk","highfive","dance-clean","bed-moon"],

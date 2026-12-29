@@ -7,6 +7,7 @@ var INK = "#22304a", ACCENT = "#c8352b";
 var FORMATS = {
   full:   { w: 8.5, h: 11, sheetW: 8.5, sheetH: 11, dpi: 200 },
   border: { w: 8,   h: 10, sheetW: 8.5, sheetH: 11, dpi: 200 },
+  /* The Walmart 8 x 11 book, which is wider than it is tall. */
   photo:  { w: 11,  h: 8,  sheetW: 11,  sheetH: 8,  dpi: 300 }
 };
 
@@ -95,13 +96,13 @@ function roundedPath(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 /* Fills a box with the picture. view 1 is a close-up, view 2 a mirrored close-up. */
-function drawArt(ctx, img, view, x, y, w, h, radius) {
+function drawArt(ctx, img, view, x, y, w, h, radius, closeUpTop) {
   var zoom = view ? CLOSE_UP : 1;
   var scale = Math.max(w / img.width, h / img.height) * zoom;
   var dw = img.width * scale, dh = img.height * scale;
   ctx.save();
   roundedPath(ctx, x, y, w, h, radius || 0); ctx.clip();
-  var dx = x + (w - dw) / 2, dy = y + (h - dh) * (view ? 0.3 : 0.4);
+  var dx = x + (w - dw) / 2, dy = y + (h - dh) * (view ? closeUpTop || 0.3 : 0.4);
   if (view === 2) { ctx.translate(2 * x + w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(img, dx, dy, dw, dh);
   ctx.restore();
@@ -122,11 +123,12 @@ function paintPage(page, index, formatName) {
     ctx.fillStyle = PAGE_COLORS[index % PAGE_COLORS.length]; ctx.fillRect(0, 0, W, H);
     ctx.imageSmoothingQuality = "high";
 
-    if (page.cover) paintCover(ctx, page, img, W, H, m, u, wide);
+    if (page.extra) paintExtra(ctx, page, img, W, H, m, u);
+    else if (page.cover) paintCover(ctx, page, img, W, H, m, u, wide);
     else if (page.blocks) paintGrownUps(ctx, page, img, qr, W, H, m, u, wide);
     else paintStory(ctx, page, img, W, H, m, u, wide);
 
-    if (!page.cover) {
+    if (!page.cover && page.extra !== "back") {
       ctx.font = "800 " + 0.17 * u + "px Nunito, Arial, sans-serif";
       ctx.fillStyle = INK; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
       ctx.fillText(String(index + 1), W - 0.5 * u, H - 0.46 * u);
@@ -145,11 +147,34 @@ function paintCover(ctx, page, img, W, H, m, u, wide) {
   if (wide) {
     var x = ax + side + 0.45 * u;
     drawBlocks(ctx, title.concat(rest.map(function (b) { b.scale = (b.scale || 1) * 0.62; return b; })),
-      { x: x, y: m, w: W - m * 0.7 - x, h: H - 2 * m, anyBreak: true }, 0.56 * u, 0.2 * u, "center");
+      { x: x, y: m, w: W - m * 0.7 - x, h: H - 2 * m, anyBreak: true }, 0.72 * u, 0.2 * u, "center");
   } else {
     drawBlocks(ctx, title, { x: m, y: m, w: W - 2 * m, h: H * 0.27 - m - 0.25 * u }, 0.78 * u, 0.3 * u, "center");
     drawBlocks(ctx, rest, { x: m, y: ay + side + 0.25 * u, w: W - 2 * m, h: H - ay - side - 0.25 * u - m * 0.9 }, 0.36 * u, 0.16 * u, "center");
   }
+}
+/* The two pages that only the Walmart book has: the back cover, and a
+   "belongs to" page with lines to write on. */
+function paintExtra(ctx, page, img, W, H, m, u) {
+  var side = H * 0.62, top = (H - side) / 2, x = m + side + 0.5 * u, w = W - m - x;
+  ctx.fillStyle = "#ffffff"; roundedPath(ctx, m - 0.1 * u, top - 0.1 * u, side + 0.2 * u, side + 0.2 * u, 0.42 * u); ctx.fill();
+  drawArt(ctx, img, 0, m, top, side, side, 0.34 * u);
+  if (page.extra === "back") {
+    drawBlocks(ctx, [{ text: page.text, bold: true },
+      { text: "Make a free picture book for a child you love:", scale: 0.8, gap: 1 },
+      { text: "caregiversinfo.com/kidsbook", bold: true, color: ACCENT, gap: 0.1, scale: 0.9 },
+      { text: "TaleTot, by Marv Alpert", scale: 0.8, gap: 0.8 }], { x: x, y: m, w: w, h: H - 2 * m, anyBreak: true }, 0.4 * u, 0.16 * u, "center");
+    return;
+  }
+  drawBlocks(ctx, [{ text: "This book belongs to", bold: true, scale: 0.55 }, { text: S.name, bold: true, font: "Fredoka", color: ACCENT, gap: 0.2 }],
+    { x: x, y: top, w: w, h: side * 0.5, anyBreak: true }, 0.85 * u, 0.3 * u, "center");
+  ["With love from", "Date"].forEach(function (label, i) {
+    var lineY = top + side * 0.72 + i * 0.85 * u;
+    ctx.font = "800 " + 0.26 * u + "px Nunito, Arial, sans-serif"; ctx.fillStyle = INK;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText(label, x, lineY);
+    var from = ctx.measureText(label).width + 0.15 * u;
+    ctx.fillRect(x + from, lineY, w - from, 0.015 * u);
+  });
 }
 function paintStory(ctx, page, img, W, H, m, u, wide) {
   var ratio = img.width / img.height, text = [{ text: page.text, bold: true }], box;
@@ -158,21 +183,22 @@ function paintStory(ctx, page, img, W, H, m, u, wide) {
     drawArt(ctx, img, page.view, 0, 0, W, artH);
     box = { x: m, y: artH + 0.28 * u, w: W - 2 * m, h: H - artH - 0.95 * u };
   } else if (ratio > 1.2) {
-    var w = W - 2 * m, h = Math.min(w / ratio, H * 0.69);
-    w = h * ratio;
-    drawArt(ctx, img, page.view, (W - w) / 2, m * 0.8, w, h, 0.25 * u);
-    box = { x: m, y: m * 0.8 + h + 0.15 * u, w: W - 2 * m, h: H - h - m * 0.8 - 0.7 * u };
+    /* A wide picture fills the whole page. The words sit in a band across the bottom. */
+    var band = 2.05 * u;
+    drawArt(ctx, img, page.view, 0, 0, W, H, 0, 0.45);
+    ctx.fillRect(0, H - band, W, band);
+    box = { x: m * 1.6, y: H - band + 0.2 * u, w: W - 3.2 * m, h: band - 0.6 * u };
   } else {
-    var artW = H * 0.86;
+    var artW = H * 0.8;
     drawArt(ctx, img, page.view, 0, 0, artW, H);
     box = { x: artW + 0.3 * u, y: m, w: W - artW - 0.75 * u, h: H - 2.2 * m };
   }
-  drawBlocks(ctx, text, box, 0.42 * u, 0.2 * u, "center");
+  drawBlocks(ctx, text, box, (wide ? 0.6 : 0.42) * u, 0.2 * u, "center");
 }
 function paintGrownUps(ctx, page, img, qr, W, H, m, u, wide) {
   var ratio = img.width / img.height, artH, artW, box;
   if (wide) {
-    artW = W * 0.34; artH = Math.min(H - 2 * m, artW / Math.min(ratio, 0.95));
+    artW = W * 0.25; artH = Math.min(H - 2 * m, artW / Math.min(ratio, 0.95));
     drawArt(ctx, img, page.view, m, m, artW, artH, 0.25 * u);
     box = { x: m + artW + 0.4 * u, y: m, w: W - 2 * m - artW - 0.4 * u, h: H - 2.1 * m };
   } else {
@@ -195,7 +221,7 @@ function paintGrownUps(ctx, page, img, qr, W, H, m, u, wide) {
     if (b[0]) blocks.push({ text: b[0], bold: true, gap: page.tight ? 0.35 : 0.6 });
     blocks.push({ text: b[1], gap: b[0] ? 0 : 0.6 });
   });
-  drawBlocks(ctx, blocks, box, 0.29 * u, 0.13 * u, "left");
+  drawBlocks(ctx, blocks, box, (wide ? 0.36 : 0.29) * u, 0.13 * u, "left");
 }
 
 /* ---------- files ---------- */
@@ -286,20 +312,26 @@ $("pdfPageBtn").addEventListener("click", function () {
     });
   });
 });
+/* Walmart's 20-page book has 22 places. Its "Autofill By Name" fills the 20
+   inside pages in order and leaves the cover empty, so the two cover pictures
+   come last and the parent places those by hand. */
+function walmartPages() {
+  var set = [{ name: "page", number: 0, page: { extra: "belongs", img: bookPages[0].img } }];
+  bookPages.slice(1).forEach(function (p, i) { set.push({ name: "page", number: i + 1, page: p }); });
+  set.push({ name: "BACK-COVER", number: 0, page: { extra: "back", img: bookPages[bookPages.length - 5].img, text: $("noteLesson").textContent } });
+  set.push({ name: "FRONT-COVER", number: 0, page: bookPages[0] });
+  return set;
+}
 $("photoZipBtn").addEventListener("click", function () {
   runDownload(function () {
-    return eachPage(allPages(), function (i) {
-      return paintPage(bookPages[i], i, "photo").then(function (canvas) {
-        return canvasBlob(canvas, 0.9).then(function (blob) { canvas.width = canvas.height = 0; return { name: "page-" + pad2(i + 1) + ".jpg", blob: blob }; });
+    var set = walmartPages();
+    return eachPage(set.map(function (p, i) { return i; }), function (i) {
+      return paintPage(set[i].page, set[i].number, "photo").then(function (canvas) {
+        return canvasBlob(canvas, 0.85).then(function (blob) { canvas.width = canvas.height = 0; return { name: pad2(i + 1) + "-" + set[i].name + ".jpg", blob: blob }; });
       });
     }).then(makeZipBlob).then(function (blob) {
-      saveBlob(blob, fileStem() + "-photo-book.zip");
-      return "Your " + bookPages.length + " pictures are saved in one zip file. Open it, then add them to your photo book in number order.";
+      saveBlob(blob, fileStem() + "-Walmart-pictures.zip");
+      return "Your 22 pictures are saved in one zip file. Open it, then follow the Walmart steps above.";
     });
   });
-});
-
-/* A sale price must never outlive the sale. */
-document.querySelectorAll("[data-until]").forEach(function (el) {
-  if (new Date() > new Date(el.dataset.until + "T23:59:59")) el.hidden = true;
 });

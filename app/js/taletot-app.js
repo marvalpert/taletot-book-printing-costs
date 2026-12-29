@@ -272,11 +272,12 @@ function buildBook() {
     addPage({ title: title, text: fillText(text) }, pick(pageImgKey(topicKey, i)));
   });
   addPage({ title: "For Grown-Ups: Talking About It", blocks: [["The lesson.", note.lesson], ["Talk about it.", note.talk], ["Practice together.", note.practice]] }, pick("listening"));
-  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : []) }, pick("highfive"));
+  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : []) }, pick("dance-clean"));
   addPage({ title: "Eight Ideas That Help", tight: true, blocks: PRINCIPLES_SHORT }, pick("read-chair"));
   addPage({ title: "Made With Love by Marv", qr: true, blocks: [
     ["", "Marv Alpert taught 4th grade and studied to be a school psychologist. He made TaleTot as a free gift to families."],
     ["Know someone caring for a person with memory loss?", "Marv's book, “Alzheimer's Caregiving With Love, Laughter, and a Plan,” was written with Bruce Howell for them."],
+    ["Thank you to the aides.", "Many came from Africa and Haiti, and they cared for our family with love."],
     ["Pass it on.", "If this book helped, please tell another family: caregiversinfo.com/kidsbook"]
   ] }, { img: sceneFile("author"), view: 0 });
 
@@ -550,7 +551,7 @@ var NEEDS_THE = /^(Bahamas|Central African|Comoros|Congo|Czech|Dominican|Gambia|
 })();
 
 /* ================= WHAT HAS BEEN HARD LATELY? =================
-   Looks for everyday words and suggests one of the 16 stories.
+   Looks for everyday words and suggests one of the 18 stories.
    The first match wins, so the most specific ones come first. */
 var HARD_WORDS = [
   ["memory-loss", /\b(forget(s|ting|ful)?|forgot|memory|alzheimer\S*|dementia)\b.*\b(grand\w*|nana|papa|bubbe|zayde|nonna|abuel\w+|us|me|names?)\b|\b(grand\w*|nana|papa|bubbe|zayde|nonna|abuel\w+)\b.*\b(forget\w*|forgot|memory|alzheimer\S*|dementia)\b|\b(alzheimer\S*|dementia)/],
@@ -559,7 +560,9 @@ var HARD_WORDS = [
   ["control-store-toy", /\b(store|stores|shop|shopping|supermarket|buy|target|walmart)\b/],
   ["habits-food", /\b(eat\w*|food\w*|vegetables?|veggies|picky|dinner|lunch|breakfast|meals?|mealtime)\b/],
   ["school-focus", /\b(homework|focus\w*|attention|concentrat\w+|distracted)\b/],
-  ["manners-share", /\b(shar(e|es|ing)|turns?|grab\w*|jealous\w*|mean|unkind)\b/],
+  ["new-baby", /\b(new ?baby|newborn|siblings?|jealous\w*|(baby|little) (brother|sister))\b/],
+  ["screen-time", /\b(screens?|tablet|ipad|tv|television|phone|video ?games?|youtube|cartoons?)\b/],
+  ["manners-share", /\b(shar(e|es|ing)|turns?|grab\w*|mean|unkind)\b/],
   ["saying-sorry", /\b(sorry|apolog\w+|lying|lies|lied)\b/],
   ["social-friend", /\b(friends?|shy|lonely|left out|alone)\b/],
   ["first-day", /\b(school|preschool|daycare|kindergarten|separation|drop.?off|goodbye)\b/],
