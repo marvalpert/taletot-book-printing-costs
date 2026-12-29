@@ -2,13 +2,22 @@
 
 TaleTot makes a free 20-page picture book with a child's name in it. A parent
 answers a few questions, picks one of 18 stories, and downloads a PDF to print.
-By Marv Alpert.
+By Marv Alpert. Live at https://caregiversinfo.com/kidsbook/
 
-- `app/` is TaleTot. Everything runs in the browser, with no server.
+- `app/` is the TaleTot 4 preview, copied December 29, 2026. It matches the live 4.9 code, except that the
+  pictures are packed into `app/pics/` and it allows 50 books a day instead of 1.
+- `samples/` shows every page of three finished books, with made-up children.
 - `PRINTING-COSTS.md` compares printers and prices.
-- `samples/` has a finished 20-page sample book with a made-up child, Maya.
-- `art/` has TaleTot's characters, the care book look, and a made-up test family.
-- `tests/` has the browser checks.
+- `art/` has the care book look and older drawings. The app does not use them.
+- `tests/every-book.js` builds every story with every child.
+
+Older versions of the app are in this repository's history.
+
+## The people
+
+23 children, 3 animals, and moms, dads, grandmas, grandpas, brothers and sisters from many
+backgrounds. Each child was painted once in ten poses, and pages are put together from those
+paintings. So a child is the same child on every page, and nothing is redrawn.
 
 ## Open it
 
@@ -16,36 +25,18 @@ By Marv Alpert.
 
 Then go to http://localhost:8199
 
-Saving the PDF uses Claude's own download feature (`saveBlob` in
-`app/js/taletot-pages.js`). Outside Claude, that function needs an ordinary
-browser download before the book can be saved.
-
 ## Test it
 
-With the server above running, Node, and Playwright installed:
+With the server running, Node, and Playwright installed:
 
-    mkdir -p test-output
-    node tests/steps.js
-    node tests/photo-privacy.js
-    node tests/toddler-stories.js
-    node tests/pdf-pages.js
-    node tests/walmart-pictures.js
+    node tests/every-book.js
 
 ## Printing
 
-The printing page offers two ways: a mailed Walmart 8 x 11 softcover, or print at home free.
-"Download my Walmart pictures" saves 22 numbered pictures: 20 inside pages, the back cover and the front cover.
+The printing page offers a mailed Walmart 8 x 11 softcover, or print at home free. Every book has
+20 pages. The Walmart download has 22 pictures: 20 inside pages, the back cover and the front cover.
 
-## Characters
-
-`art/test-family/` shows that one family can stay the same from page to page: `cast.png` was
-drawn first, and the other three pictures were drawn from it. It is a method test, not the final look.
-The look to use is `art/care-book-look.png`. That cast has not been drawn yet, and the app still
-uses its original cartoon characters.
-
-## Still to decide or do
+## Still to do
 
 - Order one real Walmart book to check the steps, the colors and the final price.
-- Redraw the characters in the care book look, one whole family at a time.
-- Match story pictures to the words better. The girl has fewer scenes than the boy.
-- The words change for toddlers only. Ages 4 to 6 and 7 and up read the same.
+- Some pictures are not exact. In the dentist story, the child stands beside the chair.

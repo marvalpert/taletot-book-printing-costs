@@ -3,23 +3,22 @@
 
 /* ================= STATE ================= */
 var S = {
-  name: "", age: "preschool", gender: "girl",
-  culture: "general", religion: "none",
+  name: "", age: "preschool", gender: "",      /* gender: girl, boy or nonbinary (words only) */
+  roots: [],                                    /* backgrounds, as words from ROOTS */
+  star: "girl", look: "",                       /* look is the id of the painted child */
   family: "mom-dad", parentNames: "", siblings: "",
-  mode: "likeness", animal: "bunny",
-  skin: "medium", hairStyle: "longwavy", hairColor: "black",
-  eyes: "brown", face: "round",
-  details: [], glassesType: "none", eyeShape: "round", brows: "straight",
-  nose: "button", mouth: "bigsmile", teeth: "none",
-  hairExtra: "none", body: "average", outfit: "everyday",
-  whoElse: [], pet: "",
-  freckles: false, glasses: false, hearingAid: false,
-  likenessTouched: false, outfitTouched: false
+  mode: "likeness", animal: "bunny", topic: "", pet: "",
+  childWay: ""                                  /* "photo" (I have a picture) or "ours" */
 };
-function $(id) { return document.getElementById(id); }
 function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
 function familyLabel() {
   if (S.parentNames.trim()) return S.parentNames.trim();
+  var f = readFamily(S.family);
+  if (f) {
+    var words = ["Mom", "Mama"].slice(0, f.mom.length).concat(["Dad", "Papa"].slice(0, f.dad.length));
+    if (!words.length) words = (f.grandma.length ? ["Grandma"] : []).concat(f.grandpa.length ? ["Grandpa"] : []);
+    return words.length > 1 ? words.slice(0, -1).join(", ") + " and " + words[words.length - 1] : words[0] || "Mom and Dad";
+  }
   switch (S.family) {
     case "single-mom": return "Mom";
     case "single-dad": return "Dad";
@@ -34,7 +33,7 @@ function familyLabel() {
    PROMO_CODE is readable by anyone who opens this file. It is a
    courtesy limit, not security. */
 var CONFIG = {
-  DAILY_LIMIT: 1,
+  DAILY_LIMIT: 50,
   EXTRA_BOOK_EMAIL: "marvalpert@gmail.com",
   PROMO_CODE: "ONEMORE",
   PROMO_EXTRA_BOOKS: 1
@@ -60,7 +59,7 @@ function storeGet(key) {
 }
 function storeSet(key, val) {
   memStore[key] = val;
-  try { window.localStorage.setItem(key, val); } catch (e) { /* in-memory copy already kept */ }
+  try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; /* in-memory copy already kept */ }
 }
 var SHELF_KEY = "gembook.shelf.v1";
 var LIMIT_KEY = "gembook.daily.v1";
@@ -69,10 +68,10 @@ var LIMIT_KEY = "gembook.daily.v1";
 function loadShelf() {
   try {
     var books = JSON.parse(storeGet(SHELF_KEY) || "[]");
-    return Array.isArray(books) ? books : [];
+    return Array.isArray(books) ? books.filter(Boolean) : [];
   } catch (e) { return []; }
 }
-function writeShelf(books) { storeSet(SHELF_KEY, JSON.stringify(books)); }
+function writeShelf(books) { return storeSet(SHELF_KEY, JSON.stringify(books)); }
 
 /* BACKEND HOOK (save): stores the book that was just made, so it appears
    on the person's My Books shelf when they come back. */
@@ -92,7 +91,7 @@ function saveCurrentBook() {
       practice: $("notePractice").textContent
     }
   });
-  writeShelf(books);
+  return writeShelf(books);
 }
 function openBook(id) {
   var rec = null;
@@ -108,10 +107,12 @@ function openBook(id) {
     $("notePractice").textContent = rec.note.practice || "";
   }
   currentPage = 1;
+  /* Photos are never saved, so an opened book has the drawn cover and first letters. */
+  makeLivePages(bookPages, null, []).then(function () { buildOverview(); renderPage(); });
   buildOverview();
   showScreen("readerScreen");
   renderPage();
-  $("saveStatus").textContent = "Opened from your My Books shelf — this book stays saved on this device, so you can come back to it any time.";
+  $("saveStatus").textContent = "Opened from My Books. Photos are not kept, so add them again if you want them in a new copy.";
 }
 function removeBook(id) {
   writeShelf(loadShelf().filter(function (b) { return b.id !== id; }));
@@ -128,7 +129,7 @@ function renderShelf() {
     var card = document.createElement("div");
     card.className = "shelf-card";
     var dateStr = new Date(b.made).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-    card.innerHTML = '<img src="' + (b.pages && b.pages[0] ? b.pages[0].img : "") + '" alt="" />'
+    card.innerHTML = '<img data-art="' + esc(b.pages && b.pages[0] && b.pages[0].img || "") + '" data-width="480" alt="" />'
       + '<div class="sc-body"><span class="sc-title"></span>'
       + '<span class="sc-meta">For ' + esc(b.name || "") + " · " + dateStr + "</span></div>"
       + '<div class="sc-actions"><button type="button" class="btn teal sc-open">Open</button>'
@@ -138,6 +139,7 @@ function renderShelf() {
     card.querySelector(".sc-remove").addEventListener("click", function () { removeBook(b.id); });
     grid.appendChild(card);
   });
+  showPictures(grid);
 }
 
 /* ================= DAILY LIMIT & ONE-MORE CODE =================
@@ -228,7 +230,7 @@ var currentPage = 1;
    always point here, whichever site SITE_URL was picked for the
    app itself. Do not “fix” this to match SITE_URL. */
 var BOOK_URL = "https://caregiversinfo.com/book";
-var QR_FILE = "data:image/png;base64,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";
+var QR_FILE = "assets/images/qr-book.png";
 function elderName() { return $("elderName").value.trim() || "Grandma"; }
 function fillText(t) {
   if (familyIsPlural()) {
@@ -236,9 +238,10 @@ function fillText(t) {
   }
   return t.replace(/\{name\}/g, function () { return S.name; }).replace(/\{family\}/g, familyLabel).replace(/\{elder\}/g, elderName);
 }
-function buildBook() {
+function buildBook(family) {
+  family = family || [];
   var custom = $("customStoryIdea").value.trim();
-  var topicKey = $("storyTopic").value;
+  var topicKey = S.topic;
   var story, title;
   if (custom) {
     title = custom.charAt(0).toUpperCase() + custom.slice(1);
@@ -249,37 +252,41 @@ function buildBook() {
     title = story.title;
   }
   /* Toddlers get one short line on each page. */
-  if ($("childAge").value === "toddler") story = { beats: custom ? toddlerCustomBeats(custom) : TODDLER[topicKey], note: story.note };
+  if (S.age === "toddler") story = { beats: custom ? toddlerCustomBeats(custom) : TODDLER[topicKey], note: story.note };
   bookPages = [];
   startPicking(story.beats.map(function (b, i) { return pageImgKey(topicKey, i); }));
-  function pick(key) { return S.mode === "animals" ? pickAnimalImg(KEY_CATEGORY[key.replace("!", "")] || "play") : pickKidImg(key); }
+  function pick(key) { return pickKidImg(key); }
   function addPage(page, picture) { page.img = picture.img; page.view = picture.view; bookPages.push(page); }
 
   title = fillText(title);
   var note = {};
   Object.keys(story.note).forEach(function (k) { note[k] = fillText(story.note[k]); });
 
-  var cast = (S.whoElse || []).map(function (id) { return byId(WHO_ELSE, id).name; });
+  var cast = [];
   if ((S.pet || "").trim()) cast.push(S.pet.trim());
   var coverLine = S.siblings.trim() ? "With love for " + S.siblings.trim() + ", too." : "";
   var country = $("homeCountry").value;
   if (country && country !== "your home country") coverLine += (coverLine ? " " : "") + "With family roots in " + country + ".";
+  else if (!country && rootsLine()) coverLine += (coverLine ? " " : "") + "With " + rootsLine() + " roots.";
   if (cast.length) coverLine += (coverLine ? " " : "") + "Also starring " + cast.join(", ") + ".";
   addPage({ title: title, cover: true, byName: "A TaleTot made for " + S.name, text: coverLine ? coverLine + " By Marv Alpert." : "By Marv Alpert" },
-    S.mode === "animals" ? pickAnimalImg("play") : { img: matchPortrait().file, view: 0 });
+    { img: coverArt(), view: 0 });
 
+  /* The My Family page takes the place of "Eight Ideas That Help", so the book
+     always has 20 pages. Those ideas are still on the website. */
+  if (family.length) addPage({ title: "My Family", people: family.map(function (p) { return p.name.trim(); }) }, { img: sceneArt("rainbow-wave"), view: 0 });
   story.beats.forEach(function (text, i) {
     addPage({ title: title, text: fillText(text) }, pick(pageImgKey(topicKey, i)));
   });
   addPage({ title: "For Grown-Ups: Talking About It", blocks: [["The lesson.", note.lesson], ["Talk about it.", note.talk], ["Practice together.", note.practice]] }, pick("listening"));
-  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : []) }, pick("dance-clean"));
-  addPage({ title: "Eight Ideas That Help", tight: true, blocks: PRINCIPLES_SHORT }, pick("read-chair"));
+  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : rootsLine() ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from your " + rootsLine() + " roots."]] : []) }, pick("dance-clean"));
+  if (!family.length) addPage({ title: "Eight Ideas That Help", tight: true, blocks: PRINCIPLES_SHORT }, pick("read-chair"));
   addPage({ title: "Made With Love by Marv", qr: true, blocks: [
     ["", "Marv Alpert taught 4th grade and studied to be a school psychologist. He made TaleTot as a free gift to families."],
     ["Know someone caring for a person with memory loss?", "Marv's book, “Alzheimer's Caregiving With Love, Laughter, and a Plan,” was written with Bruce Howell for them."],
     ["Thank you to the aides.", "Many came from Africa and Haiti, and they cared for our family with love."],
     ["Pass it on.", "If this book helped, please tell another family: caregiversinfo.com/kidsbook"]
-  ] }, { img: sceneFile("author"), view: 0 });
+  ] }, { img: sceneArt("goodbye"), view: 0 });
 
   $("noteLesson").textContent = note.lesson;
   $("noteDeal").textContent = note.deal;
@@ -287,263 +294,213 @@ function buildBook() {
   $("notePractice").textContent = note.practice;
 }
 
-/* ================= WIZARD ================= */
+/* ================= THE QUESTIONS =================
+   One question on each screen. The child's age is asked on the first page.
+   Screens that don't apply are skipped. */
+var step = "name";
+function stepList() {
+  return ["roots", "name", "say", "have"].concat(S.childWay === "photo" ? ["photo"] : [], ["look", "story"],
+    !$("customStoryIdea").value.trim() && S.topic === "memory-loss" ? ["elder"] : [], ["family"], S.childWay === "photo" ? ["faces"] : [], ["more"]);
+}
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
-  $(id).classList.add("active");
+  document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
   window.scrollTo(0, 0);
 }
-function gotoStep(n) {
-  document.querySelectorAll(".wizard-step").forEach(function (s) { s.classList.remove("active"); });
-  $("step" + n).classList.add("active");
-  var segs = $("stepsBar").children;
-  for (var i = 0; i < segs.length; i++) {
-    segs[i].className = "seg" + (i < n - 1 ? " done" : (i === n - 1 ? " now" : ""));
-  }
-  if (n === 4) { readStep1(); readStep2(); readStep3(); if (!S.likenessTouched) { applyCultureDefaults(); } buildHairStylePills(); syncLikenessUI(); renderPreview(); }
-  window.scrollTo(0, 0);
-}
-function readStep1() {
+function gotoStep(id) {
+  var list = stepList(), at = list.indexOf(id);
+  step = id;
+  document.querySelectorAll(".wizard-step").forEach(function (s) { s.classList.toggle("active", s.id === "step-" + id); });
+  $("stepsBar").innerHTML = list.map(function (_, i) { return '<div class="seg' + (i <= at ? " done" : "") + '"></div>'; }).join("");
+  $("stepWords").textContent = "Question " + (at + 1) + " of " + list.length;
   S.name = $("childName").value.trim();
-  S.age = $("childAge").value;
-  S.gender = $("childGender").value;
+  document.querySelectorAll(".kid-name").forEach(function (el) { el.textContent = S.name || "your child"; });
+  if (id === "have") { setPicture("oursPic", artKey("face", S.look || STARS.filter(fitsKid)[0].id)); showPictures($("step-have")); }
+  if (id === "roots") { $("rootSearch").value = ""; renderRoots(); }
+  if (id === "name") $("childName").focus({ preventScroll: true });
+  if (id === "look") renderKids();
+  if (id === "story") renderStories();
+  if (id === "family") syncFamily();
+  if (id === "faces") renderPeople();
+  window.scrollTo(0, 0);
 }
-function readStep2() {
-  S.culture = $("culturalBackground").value;
-  S.religion = $("religiousRespect").value;
+function nextStep() { var list = stepList(); gotoStep(list[list.indexOf(step) + 1]); }
+function backStep() {
+  var list = stepList(), at = list.indexOf(step);
+  if (at > 0) gotoStep(list[at - 1]); else showScreen("welcomeScreen");
 }
-function readStep3() {
-  S.family = $("familyStructure").value;
-  S.parentNames = $("parentNames").value;
-  S.siblings = $("siblingDetails").value;
-}
-function applyCultureDefaults() {
-  var d = CULTURE_DEFAULTS[S.culture] || CULTURE_DEFAULTS.general;
-  S.skin = d.skin; S.hairColor = d.hairColor; S.eyes = d.eyes;
-  var styles = hairStylesFor(S.gender);
-  var want = d.hairStyle;
-  var found = false;
-  styles.forEach(function (s) { if (s.id === want) found = true; });
-  if (!found) {
-    /* The culture's usual style isn't on this boy/girl list — land on
-       the closest one by what the portrait would show. */
-    var wantPortrait = portraitHairStyle(want);
-    styles.forEach(function (s) { if (!found && portraitHairStyle(s.id) === wantPortrait) { want = s.id; found = true; } });
-    if (!found) want = styles[0].id;
-  }
-  S.hairStyle = want;
-}
-function buildSwatches(rowId, list, key) {
-  var row = $(rowId);
-  row.innerHTML = "";
-  list.forEach(function (item) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "swatch";
-    b.style.background = item.color;
-    b.setAttribute("aria-label", item.name);
-    b.setAttribute("aria-pressed", S[key] === item.id ? "true" : "false");
-    b.dataset.value = item.id;
-    b.addEventListener("click", function () {
-      S[key] = item.id; S.likenessTouched = true;
-      syncLikenessUI(); renderPreview();
-    });
-    row.appendChild(b);
+document.querySelectorAll("[data-back]").forEach(function (b) { b.addEventListener("click", backStep); });
+document.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", nextStep); });
+/* One tap picks one answer from a row of buttons. */
+function choiceRow(id, onPick) {
+  var row = $(id);
+  row.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-value]");
+    if (!b) return;
+    markRow(id, b.dataset.value);
+    onPick(b.dataset.value);
   });
 }
-function buildPills(rowId, list, key) {
-  var row = $(rowId);
-  row.innerHTML = "";
-  list.forEach(function (item) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "pill";
-    b.textContent = item.name;
-    b.dataset.value = item.id;
-    b.setAttribute("aria-pressed", S[key] === item.id ? "true" : "false");
-    b.addEventListener("click", function () {
-      S[key] = item.id; S.likenessTouched = true;
-      if (key === "outfit") S.outfitTouched = true;
-      syncLikenessUI(); renderPreview();
-    });
-    row.appendChild(b);
-  });
+function markRow(id, value) {
+  $(id).querySelectorAll("button[data-value]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.value === value ? "true" : "false"); });
 }
-/* Hair style pills are rebuilt whenever boy/girl changes, because
-   the boy list (8) and the girl list (10) are different. If the
-   current style isn't on the new list, the first style is picked —
-   faces stay the same, only the style list swaps. */
-function buildHairStylePills() {
-  var styles = hairStylesFor(S.gender);
-  var found = false;
-  styles.forEach(function (s) { if (s.id === S.hairStyle) found = true; });
-  if (!found) S.hairStyle = styles[0].id;
-  buildPills("hairStyleRow", styles, "hairStyle");
-}
-/* Multi-pick rows (cheeks/details, who else): tapping toggles one
-   choice on or off. In the details row, “No freckles” clears the
-   freckle picks, and picking a freckle level clears the other one. */
-function buildMultiPills(rowId, list, key) {
-  var row = $(rowId);
-  row.innerHTML = "";
-  list.forEach(function (item) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "pill";
-    b.textContent = item.name;
-    b.dataset.value = item.id;
-    b.setAttribute("aria-pressed", S[key].indexOf(item.id) >= 0 ? "true" : "false");
-    b.addEventListener("click", function () {
-      var arr = S[key].slice();
-      var i = arr.indexOf(item.id);
-      if (key === "details") {
-        if (item.id === "none") {
-          arr = arr.filter(function (x) { return x !== "freckles-light" && x !== "freckles-lots" && x !== "none"; });
-        } else {
-          if (item.id === "freckles-light") arr = arr.filter(function (x) { return x !== "freckles-lots"; });
-          if (item.id === "freckles-lots") arr = arr.filter(function (x) { return x !== "freckles-light"; });
-          var j = arr.indexOf(item.id);
-          if (j >= 0) arr.splice(j, 1); else arr.push(item.id);
-        }
-        S[key] = arr;
-        S.freckles = arr.indexOf("freckles-light") >= 0 || arr.indexOf("freckles-lots") >= 0;
-        S.likenessTouched = true;
-        syncLikenessUI(); renderPreview();
-        return;
-      }
-      if (i >= 0) arr.splice(i, 1); else arr.push(item.id);
-      S[key] = arr;
-      S.likenessTouched = true;
-      syncLikenessUI(); renderPreview();
-    });
-    row.appendChild(b);
-  });
-}
-function syncMultiRow(rowId, arr) {
-  var kids = $(rowId).children;
-  for (var i = 0; i < kids.length; i++) {
-    var v = kids[i].dataset.value;
-    var on = arr.indexOf(v) >= 0;
-    if (rowId === "detailsRow" && v === "none") on = arr.indexOf("freckles-light") < 0 && arr.indexOf("freckles-lots") < 0;
-    kids[i].setAttribute("aria-pressed", on ? "true" : "false");
-  }
-}
-function syncRow(rowId, value) {
-  var kids = $(rowId).children;
-  for (var i = 0; i < kids.length; i++) kids[i].setAttribute("aria-pressed", kids[i].dataset.value === value ? "true" : "false");
-}
-function syncLikenessUI() {
-  syncRow("skinRow", S.skin); syncRow("hairColorRow", S.hairColor); syncRow("eyeRow", S.eyes);
-  syncRow("hairStyleRow", S.hairStyle); syncRow("faceRow", S.face); syncRow("animalRow", S.animal);
-  syncRow("hairExtraRow", S.hairExtra); syncRow("eyeShapeRow", S.eyeShape); syncRow("browsRow", S.brows);
-  syncRow("glassesRow", S.glassesType); syncRow("noseRow", S.nose); syncRow("mouthRow", S.mouth);
-  syncRow("teethRow", S.teeth);
-  syncMultiRow("detailsRow", S.details); syncMultiRow("whoElseRow", S.whoElse);
-  $("skinName").textContent = byId(SKIN_TONES, S.skin).name;
-  $("hairColorName").textContent = byId(HAIR_COLORS, S.hairColor).name;
-  $("eyeName").textContent = byId(EYE_COLORS, S.eyes).name;
-  $("toggleHearing").setAttribute("aria-pressed", S.hearingAid ? "true" : "false");
-  $("defaultsNote").textContent = "We started with a typical look for " + (CULTURE_NAMES[S.culture] || "your family") + " — tap anything to match your child exactly. It only sticks if it looks like them.";
-}
-function renderPreview() {
-  var frame = $("previewFrame");
-  /* A small pop each time the face re-renders, so a tap's effect is
-     visible even when the closest portrait stays the same — and the
-     picks line under the caption always names what is picked now. */
-  frame.classList.remove("pop");
-  void frame.offsetWidth;
-  frame.classList.add("pop");
-  if (S.mode === "animals") {
-    frame.innerHTML = '<img src="' + sceneFile(ANIMAL_COVER[S.animal]) + '" alt="Your animal star, from the story pictures" />';
-    $("previewCaption").textContent = "Your animal star, ready for the story";
-    $("previewPicks").textContent = byId(ANIMALS, S.animal).name;
-  } else {
-    var p = matchPortrait();
-    frame.innerHTML = '<img src="' + p.file + '" alt="Cartoon portrait of the book character, matched to your answers" />';
-    var who = S.name ? S.name : "your child";
-    $("previewCaption").textContent = "On the cover for " + who;
-    var styleName = byId(HAIR_STYLES_BOY.concat(HAIR_STYLES_GIRL), S.hairStyle).name;
-    $("previewPicks").textContent = styleName + " · " + byId(HAIR_COLORS, S.hairColor).name + " hair · " + byId(EYE_COLORS, S.eyes).name + " · " + byId(FACE_SHAPES, S.face).name + " face";
-  }
-}
-function setMode(mode) {
-  S.mode = mode;
-  $("characterChoice").value = mode;
-  $("likenessControls").style.display = mode === "likeness" ? "" : "none";
-  $("animalControls").style.display = mode === "animals" ? "" : "none";
-  renderPreview();
-}
-$("step1Next").addEventListener("click", function () {
-  readStep1();
-  if (!S.name) {
-    $("nameError").classList.add("show");
-    $("childName").focus();
-    return;
-  }
-  $("nameError").classList.remove("show");
-  gotoStep(2);
+choiceRow("ageRow", function (v) { S.age = v; showScreen("wizardScreen"); gotoStep("roots"); });
+choiceRow("genderRow", function (v) {
+  S.gender = v;
+  /* A new answer starts the child choice over, unless the pick still fits. */
+  if (v !== "nonbinary" && S.star !== v) { S.star = v; S.look = ""; }
+  nextStep();
 });
-document.querySelectorAll("[data-goto]").forEach(function (b) {
-  b.addEventListener("click", function () { gotoStep(parseInt(b.dataset.goto, 10)); });
+choiceRow("childWay", function (v) { S.childWay = v; nextStep(); });
+$("childName").addEventListener("input", function () { if (this.value.trim()) $("nameError").classList.remove("show"); });
+$("childName").addEventListener("keydown", function (e) { if (e.key === "Enter") $("nameNext").click(); });
+$("nameNext").addEventListener("click", function () {
+  var hasName = !!$("childName").value.trim();
+  $("nameError").classList.toggle("show", !hasName);
+  if (hasName) nextStep(); else $("childName").focus();
 });
-$("culturalBackground").addEventListener("change", function () {
-  readStep2();
-  if (!S.likenessTouched) { applyCultureDefaults(); syncLikenessUI(); if ($("step4").classList.contains("active")) renderPreview(); }
-});
-/* Boy/girl is picked in step 1, but it decides the portrait in step 4
-   — so changing it re-matches the portrait right away, and entering
-   step 4 re-reads it (see gotoStep). The portrait match itself puts
-   sex first, before every other trait. */
-$("childGender").addEventListener("change", function () {
-  readStep1();
-  /* Boy/girl swaps the hair-style list (8 boy styles, 10 girl
-     styles) — same faces, same everything else. If the family
-     hasn't fine-tuned the likeness yet, re-apply the background
-     defaults so the starting style comes from the new list. */
-  if (!S.likenessTouched) applyCultureDefaults();
-  buildHairStylePills();
-  syncLikenessUI();
-  if ($("step4").classList.contains("active")) renderPreview();
-});
-$("characterChoice").addEventListener("change", function () { setMode(this.value); });
-/* Animals Only — one tap: skip Face / Eyes / Hair completely. */
-$("animalsOnlyBtn").addEventListener("click", function () {
-  setMode("animals");
-  $("animalControls").scrollIntoView({ behavior: "smooth", block: "center" });
-});
-$("toggleHearing").addEventListener("click", function () {
-  S.hearingAid = !S.hearingAid; S.likenessTouched = true;
-  syncLikenessUI(); renderPreview();
-});
-$("petName").addEventListener("input", function () { S.pet = this.value; });
-function syncElderField() {
-  $("elderGroup").hidden = $("storyTopic").value !== "memory-loss" || !!$("customStoryIdea").value.trim();
-}
-$("storyTopic").addEventListener("change", syncElderField);
-$("customStoryIdea").addEventListener("input", syncElderField);
-buildSwatches("skinRow", SKIN_TONES, "skin");
-buildSwatches("hairColorRow", HAIR_COLORS, "hairColor");
-buildSwatches("eyeRow", EYE_COLORS, "eyes");
-buildHairStylePills();
-buildPills("faceRow", FACE_SHAPES, "face");
-buildPills("hairExtraRow", HAIR_EXTRAS, "hairExtra");
-buildPills("eyeShapeRow", EYE_SHAPES, "eyeShape");
-buildPills("browsRow", BROWS, "brows");
-buildPills("glassesRow", GLASSES_TYPES, "glassesType");
-buildPills("noseRow", NOSES, "nose");
-buildPills("mouthRow", MOUTHS, "mouth");
-buildPills("teethRow", TEETH_OPTS, "teeth");
-buildMultiPills("detailsRow", CHEEK_DETAILS, "details");
-buildMultiPills("whoElseRow", WHO_ELSE, "whoElse");
-buildPills("animalRow", ANIMALS, "animal");
+$("photoNext").addEventListener("click", nextStep);
 
+/* ---------- pick a child by picture ---------- */
+function pictureButton(kind, value, label, on, caption) {
+  return '<button type="button" class="face" data-kind="' + kind + '" data-value="' + value + '" aria-pressed="' + on + '" aria-label="' + esc(label) + '">'
+    + '<img data-art="' + artKey("face", value) + '" data-width="480" alt="" />' + (caption ? "<span>" + esc(caption) + "</span>" : "") + "</button>";
+}
+function fitsKid(k) { return S.gender === "nonbinary" || k.girl === (S.gender === "girl"); }
+function wordRow(value, word, face, on) {
+  return '<button type="button" class="word-row" data-value="' + value + '" aria-pressed="' + on + '">' + facePic(face) + "<span>" + esc(word) + "</span></button>";
+}
+/* A bigger picture opens right under the word that was tapped. */
+function showUnder(b, html) {
+  document.querySelectorAll(".word-show").forEach(function (o) { o.remove(); });
+  if (!b) return;
+  var box = document.createElement("div");
+  box.className = "word-show"; box.setAttribute("role", "status"); box.innerHTML = html;
+  b.after(box);
+}
+function showStar(b) {
+  if (!b) return;
+  showUnder(b, '<span class="word-pic"><img data-art="' + artKey("face", b.dataset.value) + '" data-width="480" alt="" /></span><p>This is ' + esc(S.name || "your child") + " on every&nbsp;page.</p>");
+  showPictures($("starRow"));
+}
+/* ---------- the family's background, one or more ---------- */
+var MOST_ROOTS = 4;
+function pickedRoots() { return ROOTS.filter(function (r) { return (S.roots || []).indexOf(r.word) >= 0; }); }
+function listWords(words, last) { return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " " + last + " " + words[words.length - 1]; }
+function orWords(words) { return (/^[AEIOU]/.test(words[0] || "") ? "an " : "a ") + listWords(words, "or"); }
+function rootsLine() { return listWords(pickedRoots().map(function (r) { return r.cover; }), "and"); }
+function renderRoots() {
+  $("rootList").innerHTML = ROOTS.map(function (r) {
+    return '<button type="button" class="word-row pair" data-value="' + esc(r.word) + '" aria-pressed="' + (S.roots.indexOf(r.word) >= 0) + '">' + facePic(r.girl) + facePic(r.boy) + "<span>" + esc(r.word) + "</span></button>";
+  }).join("");
+  syncRoots();
+}
+function syncRoots() {
+  var typed = $("rootSearch").value.trim().toLowerCase(), shown = 0;
+  $("rootList").querySelectorAll(".word-row").forEach(function (b) {
+    var word = b.dataset.value;
+    b.setAttribute("aria-pressed", S.roots.indexOf(word) >= 0);
+    b.hidden = word.toLowerCase().indexOf(typed) < 0;
+    if (!b.hidden) shown += 1;
+  });
+  $("rootNone").hidden = shown > 0;
+  $("rootPicked").textContent = S.roots.length ? "You picked " + rootsLine() + "." : "";
+  $("rootsNext").textContent = S.roots.length || $("homeCountry").value ? "Next" : "Skip";
+}
+$("homeCountry").addEventListener("change", syncRoots);
+$("rootSearch").addEventListener("input", function () { showUnder(null); syncRoots(); });
+$("rootList").addEventListener("click", function (e) {
+  var b = e.target.closest(".word-row");
+  if (!b) return;
+  var root = ROOTS.filter(function (r) { return r.word === b.dataset.value; })[0], at = S.roots.indexOf(root.word);
+  if (at >= 0) { S.roots.splice(at, 1); showUnder(null); }
+  else if (S.roots.length >= MOST_ROOTS) showUnder(b, "<p>You can pick up to four. Tap one you picked to take it&nbsp;off.</p>");
+  else {
+    S.roots.push(root.word);
+    showUnder(b, '<span class="word-pic">' + facePic(root.girl) + '</span><span class="word-pic">' + facePic(root.boy) + "</span>");
+  }
+  syncRoots();
+});
+function renderKids() {
+  var human = S.mode !== "animals";
+  /* Children who match a picked background come first. The parent always chooses. */
+  var roots = pickedRoots();
+  function match(k) { return roots.some(function (r) { return starFits(r, k.id); }); }
+  /* ...and a child made for exactly that background, such as Kenyan, is at the very top. */
+  function own(k) { return roots.some(function (r) { return r.word.toLowerCase().replace(/ /g, "-") === k.id.replace(/^(girl|boy)-/, ""); }) ? 1 : 0; }
+  var kids = STARS.filter(fitsKid), first = kids.filter(match).sort(function (a, b) { return own(b) - own(a); });
+  $("starRow").innerHTML = first.concat(kids.filter(function (k) { return !match(k); })).map(function (k) { return wordRow(k.id, k.name, ON_SHEET[k.id], human && k.id === S.look); }).join("");
+  var none = roots.filter(function (r) { return !first.some(function (k) { return starFits(r, k.id); }); });
+  $("lookNote").hidden = !none.length;
+  $("lookNote").textContent = "We don't have " + orWords(none.map(function (r) { return r.cover; })) + (S.gender === "nonbinary" ? " child" : S.gender === "girl" ? " girl" : " boy") + " in the stories yet. Pick the child who looks closest.";
+  if (human && S.look) showStar($("starRow").querySelector('[aria-pressed="true"]'));
+  $("animalRow").innerHTML = ANIMALS.map(function (a) { return pictureButton("animal", a.id, a.name, !human && S.animal === a.id, a.name); }).join("");
+  $("lookSub").textContent = S.childWay === "photo" ? "This child acts out the story. Your picture is on the cover." : "The same child is on every page.";
+  showPictures($("step-look"));
+  syncLook();
+}
+function childPhoto() { return S.childWay === "photo" ? coverPhoto : null; }
+function setPicture(id, art) { var img = $(id); img.dataset.art = art; img.dataset.width = 480; }
+function syncLook() { $("lookNext").disabled = S.mode !== "animals" && !S.look; }
+$("step-look").addEventListener("click", function (e) {
+  var b = e.target.closest(".face, .word-row");
+  if (!b) return;
+  var v = b.dataset.value, kind = b.dataset.kind;
+
+  if (kind === "animal") { S.mode = "animals"; S.animal = v; S.look = ""; }
+  else { S.mode = "likeness"; S.look = v; S.star = kidById(v).girl ? "girl" : "boy"; }
+  $("step-look").querySelectorAll(".face, .word-row").forEach(function (f) { f.setAttribute("aria-pressed", f === b ? "true" : "false"); });
+  if (kind === "animal") showUnder(null); else showStar(b);
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  syncLook();
+});
+$("lookNext").addEventListener("click", nextStep);
+
+/* ---------- pick a story by picture ---------- */
+var STORY_CARDS = [
+  { group: "Every day", list: [["habits-bedtime", "Bedtime and brushing teeth", "sleep-tight"], ["habits-food", "Trying new foods", "food-taste"], ["screen-time", "When screen time is over", "feelings"], ["manners-tidy", "Tidying up toys", "tidy-bin"]] },
+  { group: "Big feelings", list: [["control-tantrums", "Tantrums and big feelings", "tower-fall"], ["control-calm", "Calming down", "calm-breath"], ["control-store-toy", "Wanting a toy at the store", "store-toy"], ["school-try", "Not giving up", "tie-shoes"]] },
+  { group: "Hard moments", list: [["memory-loss", "When a grandparent forgets", "listening"], ["new-baby", "A new baby", "parents-hug"], ["dentist", "A visit to the dentist", "dentist-hello"], ["first-day", "The first day of school", "door-wave"]] },
+  { group: "Getting along", list: [["manners-please", "Please and thank you", "apple"], ["manners-share", "Sharing and taking turns", "play-blocks"], ["manners-listen", "Listening the first time", "puzzle"], ["saying-sorry", "Saying sorry", "tower-fall"], ["social-friend", "Making friends", "friends"], ["school-focus", "Paying attention at school", "school-desk"]] }
+];
+function storyName(key) {
+  var name = "";
+  STORY_CARDS.forEach(function (g) { g.list.forEach(function (c) { if (c[0] === key) name = c[1]; }); });
+  return name;
+}
+function renderStories() {
+  $("storyCards").innerHTML = STORY_CARDS.map(function (g) {
+    return "<h3>" + g.group + '</h3><div class="story-grid">' + g.list.map(function (c) {
+      return '<button type="button" class="story-card" data-topic="' + c[0] + '" aria-pressed="' + (S.topic === c[0]) + '"><img data-art="' + esc(sceneArt(c[2], c[0])) + '" data-width="480" alt="" /><span>' + c[1] + "</span></button>";
+    }).join("") + "</div>";
+  }).join("");
+  showPictures($("storyCards"));
+  syncStory();
+}
+function syncStory() {
+  var custom = $("customStoryIdea").value.trim();
+  $("storyCards").querySelectorAll(".story-card").forEach(function (b) { b.setAttribute("aria-pressed", !custom && b.dataset.topic === S.topic ? "true" : "false"); });
+  $("storyNext").disabled = !custom && !S.topic;
+  $("pickedStory").textContent = custom ? "Your own idea: " + custom : S.topic ? storyName(S.topic) : "";
+}
+$("storyCards").addEventListener("click", function (e) {
+  var b = e.target.closest(".story-card");
+  if (!b) return;
+  S.topic = b.dataset.topic;
+  $("customStoryIdea").value = "";
+  syncStory();
+});
+$("customStoryIdea").addEventListener("input", syncStory);
+$("storyNext").addEventListener("click", nextStep);
+
+/* ---------- family (all optional) ---------- */
 /* ================= COUNTRY OF ORIGIN =================
    The United States is first and already chosen. The rest run A to Z. */
 var COUNTRIES = "Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo (Brazzaville)|Congo (Kinshasa)|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Puerto Rico|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe";
 var NEEDS_THE = /^(Bahamas|Central African|Comoros|Congo|Czech|Dominican|Gambia|Maldives|Marshall|Netherlands|Philippines|Seychelles|Solomon|United)/;
 (function () {
   var list = $("homeCountry");
-  list.add(new Option("United States (USA)", "", true, true));
+  list.add(new Option("Pick a country", "", true, true));
+  list.add(new Option("United States", "the United States"));
   COUNTRIES.split("|").forEach(function (c) {
     list.add(new Option(c, (NEEDS_THE.test(c) ? "the " : "") + c.replace(/ \(.*/, "")));
   });
@@ -581,73 +538,86 @@ function storyForHard(words) {
 $("hardLately").addEventListener("input", function () {
   var words = this.value.trim(), hint = $("hardLatelyHint"), topic = storyForHard(words);
   if (topic) {
-    $("storyTopic").value = topic;
-    syncElderField();
-    hint.textContent = "We picked “" + $("storyTopic").selectedOptions[0].text + "” for you. You can change it below.";
+    S.topic = topic;
+    $("customStoryIdea").value = "";
+    syncStory();
+    hint.textContent = "We picked “" + storyName(topic) + "” for you. You can change it below.";
   } else if (words.length > 3) {
-    hint.textContent = "We don't have a match yet. Choose the closest topic below, or type your own idea.";
+    hint.textContent = "No match yet. Tap the closest story below, or type your own idea at the bottom.";
   } else {
-    hint.textContent = "Tell us in a few words and we'll suggest a story.";
+    hint.textContent = "";
   }
 });
 
-/* Generate */
+/* Make the book */
 $("generateBtn").addEventListener("click", function () {
-  readStep1(); readStep2(); readStep3();
-  S.mode = $("characterChoice").value;
+  S.name = $("childName").value.trim();
+  S.family = familyChoice();
+  S.parentNames = $("parentNames").value;
+  S.siblings = $("siblingDetails").value;
   S.pet = $("petName").value;
-  if (!S.name) { gotoStep(1); $("nameError").classList.add("show"); showScreen("wizardScreen"); return; }
-  /* Daily limit: one book a day, period. One more today only with the
-     code Marv emails back after they ask at EXTRA_BOOK_EMAIL. */
+  if (!S.name) { gotoStep("name"); $("nameError").classList.add("show"); return; }
+  /* One book a day. One more only with the code Marv emails back. */
   if (booksLeftToday() <= 0) {
     refreshLimitUI();
-    var msg = $("promoMsg");
-    var recNow = loadDaily();
-    if (recNow.promo) {
-      msg.textContent = "That's your book for today, plus your one extra — that's it for today. Come back tomorrow for another.";
-    } else {
-      msg.textContent = "That's today's book made — one a day. Want one more today? Email Marv at " + CONFIG.EXTRA_BOOK_EMAIL + " to ask (button just below), and enter the code he sends you here. Or come back tomorrow.";
-    }
-    msg.className = "promo-msg err";
+    $("promoBox").hidden = false;
     $("promoBox").scrollIntoView({ behavior: "smooth", block: "center" });
-    var emailBtn = $("emailMarvBtn");
-    if (emailBtn && !recNow.promo) emailBtn.focus(); else $("promoInput").focus();
+    if (loadDaily().promo) $("promoInput").focus(); else $("emailMarvBtn").focus();
     return;
   }
+  $("promoBox").hidden = true;
+  $("makeError").classList.remove("show");
   showScreen("thinkingScreen");
-  var msgs = [
-    "Finding " + S.name + "'s character in the storybook gallery…",
-    "Choosing the story pictures…",
-    "Putting all the pages together…"
-  ];
   $("thinkingTitle").textContent = "Making " + S.name + "'s book…";
-  var progress = 0;
-  var fill = $("progressFill"), status = $("thinkingStatus");
-  status.textContent = msgs[0];
-  var iv = setInterval(function () {
-    progress += 25;
-    fill.style.width = progress + "%";
-    if (progress === 50) status.textContent = msgs[1];
-    if (progress === 75) status.textContent = msgs[2];
-    if (progress >= 100) {
-      clearInterval(iv);
-      setTimeout(function () {
-        buildBook();
-        /* Count this book against today's limit, and save it to the
-           person's My Books shelf (BOOK STORAGE section above). */
-        var rec = loadDaily(); rec.count += 1; saveDaily(rec);
-        saveCurrentBook();
-        renderShelf();
-        refreshLimitUI();
-        currentPage = 1;
-        buildOverview();
-        showScreen("readerScreen");
-        renderPage();
-        $("saveStatus").textContent = "This book is saved on your My Books shelf (first screen) — it stays on this device, so you can reopen it whenever you come back.";
-      }, 500);
-    }
-  }, 700);
+  $("progressFill").style.width = "0%";
+  $("thinkingArt").innerHTML = ""; $("thinkingArt").classList.add("waiting");
+  $("thinkingStatus").textContent = "Getting " + S.name + " ready for the story…";
+  var family = familyList();
+  buildBook(family);
+  /* Wait for the real pictures, so the finished book opens with nothing missing. */
+  var files = bookPages.map(function (p) { return p.img; }).filter(function (f, i, all) { return all.indexOf(f) === i; }), ready = 0;
+  function tick(img) {
+    ready += 1; $("progressFill").style.width = Math.round(ready / files.length * 100) + "%";
+    waitPicture($("thinkingArt"), img && img.src);
+    $("thinkingStatus").textContent = ready < files.length ? "Picture " + ready + " of " + files.length + " is ready…" : "Putting the pages in order…";
+  }
+  Promise.all(files.map(function (f) { return artImg(f).then(tick, function () { tick(); }); })).then(function () {
+    return makeLivePages(bookPages, childPhoto(), family.map(function (p) { return p.face; }));
+  }).then(function () {
+    /* The book opens first. Saving it can fail without closing it. */
+    currentPage = 1;
+    buildOverview();
+    showScreen("readerScreen");
+    renderPage();
+    var rec = loadDaily(), kept = false; rec.count += 1; saveDaily(rec);
+    try { kept = saveCurrentBook(); renderShelf(); refreshLimitUI(); } catch (e) { console.error(e); }
+    $("saveStatus").textContent = !kept ? "Download your book before you close this page. This device has no room to keep it in My Books."
+      : childPhoto() || family.some(function (p) { return p.face; })
+      ? "Download your book before you close this page. We don't keep your photos, so My Books saves it without them."
+      : "Saved in My Books on the first page. It stays on this device.";
+    confetti();
+  }).catch(function (e) {
+    /* Never leave anyone waiting on a screen that cannot finish. */
+    console.error(e);
+    showScreen("wizardScreen"); gotoStep("more");
+    $("makeError").classList.add("show");
+  });
 });
+function confetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = document.createElement("div"), colors = ["#a3402c", "#2f7f8c", "#d9b45a", "#5b8a5a", "#7a5a8c"];
+  box.className = "confetti";
+  box.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 40; i++) {
+    var bit = document.createElement("i");
+    bit.style.left = Math.random() * 100 + "%";
+    bit.style.background = colors[i % colors.length];
+    bit.style.animationDelay = Math.random() * 0.6 + "s";
+    box.appendChild(bit);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 3600);
+}
 
 /* ================= READER ================= */
 function renderPage() {
@@ -666,7 +636,7 @@ function renderPage() {
       $("storyText").appendChild(para);
     });
   } else {
-    $("storyText").textContent = keepLastTwo(p.text);
+    $("storyText").textContent = p.people ? "" : keepLastTwo(p.text);
   }
   /* The QR code is a real image file (qr-book.png) sitting in
      the page — it always shows, no script or CDN needed. */
@@ -692,16 +662,17 @@ function buildDots() {
   }
 }
 /* Shows a picture. view 1 is a close-up, view 2 a mirrored close-up. */
-function showArt(frame, p, alt) {
+function showArt(frame, p, alt, small) {
   frame.innerHTML = "";
   var img = document.createElement("img");
-  img.src = p.img; img.alt = alt;
-  if (p.view) img.className = p.view === 2 ? "close-up mirrored" : "close-up";
+  waitFor(img, frame);
+  if (liveUrl(p)) { img.dataset.square = "1"; img.src = liveUrl(p); } else artImg(p.img, small).then(function (done) { img.src = done.src; }, function () { img.dispatchEvent(new Event("error")); }); img.alt = p.people ? "My Family: " + p.people.filter(Boolean).join(", ") : alt;
+  if (p.view) img.className = ["close-up", "close-up mirrored", "turned"][p.view - 1];
   frame.appendChild(img);
 }
 function fillPageMenu() {
   $("onePage").innerHTML = bookPages.map(function (p, i) {
-    var label = p.cover ? "Cover" : (p.blocks ? p.title : p.text);
+    var label = String((p.cover ? "Cover" : (p.blocks || p.people ? p.title : p.text)) || "");
     if (label.length > 38) label = label.slice(0, 36).trim() + "…";
     return '<option value="' + i + '">Page ' + (i + 1) + ": " + esc(label) + "</option>";
   }).join("");
@@ -716,7 +687,7 @@ function buildOverview() {
     b.type = "button";
     b.className = "thumb";
     b.innerHTML = '<span class="thumb-art"></span><span class="thumb-label">Page ' + (i + 1) + (p.blocks ? " — " + esc(p.title) : "") + "</span>";
-    showArt(b.firstChild, p, "");
+    showArt(b.firstChild, p, "", 480);
     b.addEventListener("click", function () {
       currentPage = i + 1; renderPage();
       window.scrollTo(0, 0);
@@ -726,19 +697,45 @@ function buildOverview() {
 }
 $("prevBtn").addEventListener("click", function () { if (currentPage > 1) { currentPage--; renderPage(); } });
 $("nextBtn").addEventListener("click", function () { if (currentPage < bookPages.length) { currentPage++; renderPage(); } });
-$("menuBtn").addEventListener("click", function () { renderShelf(); refreshLimitUI(); showScreen("wizardScreen"); gotoStep(1); });
-$("startBtn").addEventListener("click", function () { showScreen("wizardScreen"); });
-/* The sample is a real book, made the same way. It is not saved and
-   does not use up the family's free book for the day. */
-$("sampleBtn").addEventListener("click", function () {
-  var mine = JSON.stringify(S), topic = $("storyTopic").value;
-  S.name = "Maya"; S.gender = "girl"; S.skin = "deepbrown"; S.hairStyle = "bun"; S.hairColor = "black"; S.mode = "likeness";
-  $("storyTopic").value = "memory-loss";
+$("menuBtn").addEventListener("click", function () { renderShelf(); showScreen("welcomeScreen"); });
+$("homeBtn").addEventListener("click", function () { renderShelf(); showScreen("welcomeScreen"); });
+
+/* ================= A LOOK INSIDE =================
+   "When Bubbe Forgets", made by the same code as every other book, so the
+   first page always shows what families really get. It is never saved. */
+var samplePages = [];
+var CAST_SHEETS = [["indian", "Indian"], ["ghanaian", "Ghanaian"], ["brazilian", "Brazilian"], ["korean", "Korean"], ["puerto-rican", "Puerto Rican"], ["black-american", "Black American"], ["ecuadorian", "Ecuadorian"], ["japanese", "Japanese"], ["haitian", "Haitian"], ["spanish", "Spanish"], ["filipino", "Filipino"], ["nigerian", "Nigerian"], ["guatemalan", "Guatemalan"], ["chinese", "Chinese"], ["zimbabwean", "Zimbabwean"], ["mexican", "Mexican"], ["vietnamese", "Vietnamese"], ["ethiopian", "Ethiopian"]];
+function makeSample() {
+  var mine = JSON.stringify(S);
+  S.name = "Sam"; S.gender = "boy"; S.star = "boy"; S.look = "boy-blond"; S.age = "preschool";
+  S.mode = "likeness"; S.topic = "memory-loss"; S.pet = ""; S.siblings = ""; S.roots = []; S.parentNames = ""; S.family = "mom-dad";
+  $("elderName").value = "Bubbe";
   buildBook();
-  S = JSON.parse(mine); S.name = "Maya"; $("storyTopic").value = topic;
-  currentPage = 1; buildOverview(); showScreen("readerScreen"); renderPage();
-  $("saveStatus").textContent = "This is a sample book. Tap Make Another to make your own.";
-});
+  samplePages = bookPages;
+  bookPages = [];
+  $("elderName").value = "";
+  S = JSON.parse(mine);
+}
+function startPage() {
+  makeSample();
+  $("sampleStrip").innerHTML = [0, 1, 2, 4, 9, 10, 11, 15].map(function (i) {
+    var p = samplePages[i];
+    return '<button type="button" class="leaf" data-page="' + i + '"><span class="leaf-art"></span><span class="leaf-words">' + esc(p.cover ? p.title : p.text) + "</span></button>";
+  }).join("");
+  $("sampleStrip").querySelectorAll(".leaf").forEach(function (b) { showArt(b.firstChild, samplePages[+b.dataset.page], "", 480); });
+  $("castStrip").innerHTML = CAST_SHEETS.map(function (c) {
+    return '<figure><img src="' + pic("assets/sheets/" + c[0] + ".jpg") + '" width="960" height="640" loading="lazy" alt="Seven ' + c[1] + ' children, ages 2 to 8" /><figcaption>' + c[1] + "</figcaption></figure>";
+  }).join("");
+  showScreen("welcomeScreen");
+}
+function openSample(page) {
+  makeSample();
+  bookPages = samplePages;
+  currentPage = page; buildOverview(); showScreen("readerScreen"); renderPage();
+  $("saveStatus").textContent = "This is Sam's book. Tap Home to make your own.";
+}
+$("sampleStrip").addEventListener("click", function (e) { var b = e.target.closest(".leaf"); if (b) openSample(+b.dataset.page + 1); });
+$("sampleBtn").addEventListener("click", function () { openSample(1); });
 $("textSizeBtn").addEventListener("click", function () {
   var el = $("storyText");
   var large = el.classList.toggle("large");
@@ -849,64 +846,3 @@ $("reviewSendBtn").addEventListener("click", function () {
 $("principlesList").innerHTML = PRINCIPLES.map(function (pr) {
   return "<li><strong>" + esc(pr.name) + ":</strong> " + esc(pr.text) + "</li>";
 }).join("");
-
-/* ================= PRIVATE PHOTO REFERENCE =================
-   Explicitly local-only. No fetch, remote model call, server upload, base64
-   encoding, or localStorage for the child's photograph. Only object URLs.
-   The photograph NEVER enters bookPages or exports. It is a temporary
-   visual guide for the parent choosing the closest existing cartoon. */
-(function () {
-  var photoURL = null;
-  var input = $("localPhotoInput");
-  var preview = $("localPhotoPreview");
-  var area = $("localPhotoArea");
-  function clearPrivatePhoto() {
-    if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = null; }
-    input.value = "";
-    preview.removeAttribute("src");
-    preview.hidden = true;
-    $("localPhotoStatus").textContent = "Your photo is removed.";
-  }
-  $("noPhotoBtn").addEventListener("click", function () {
-    clearPrivatePhoto(); area.hidden = true;
-    $("noPhotoBtn").setAttribute("aria-pressed", "true");
-    $("usePhotoBtn").setAttribute("aria-pressed", "false");
-  });
-  $("usePhotoBtn").addEventListener("click", function () {
-    area.hidden = false;
-    $("noPhotoBtn").setAttribute("aria-pressed", "false");
-    $("usePhotoBtn").setAttribute("aria-pressed", "true");
-  });
-  $("deleteLocalPhotoBtn").addEventListener("click", clearPrivatePhoto);
-  input.addEventListener("change", function () {
-    clearPreviewOnly();
-    var f = input.files && input.files[0];
-    if (!f) return;
-    if (!/^image\/(jpeg|png|webp|gif)$/.test(f.type) || f.size > 15 * 1024 * 1024) {
-      input.value = "";
-      $("localPhotoStatus").textContent = "Choose a JPEG, PNG, WebP, or GIF smaller than 15 MB.";
-      return;
-    }
-    photoURL = URL.createObjectURL(f);
-    preview.src = photoURL;
-    preview.hidden = false;
-    $("localPhotoStatus").textContent = "Now pick the closest skin, hair and eyes below. We never store your photo.";
-  });
-  function clearPreviewOnly() {
-    if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = null; }
-    preview.removeAttribute("src"); preview.hidden = true;
-  }
-  window.addEventListener("pagehide", clearPrivatePhoto);
-})();
-
-/* Init */
-/* The QR link always comes from BOOK_URL (the book site) — never
-   from SITE_URL (the app site picked at the top of this script). */
-$("qrLink").href = BOOK_URL;
-applyCultureDefaults();
-syncLikenessUI();
-renderShelf();
-refreshLimitUI();
-syncElderField();
-gotoStep(1);
-if (loadShelf().length) showScreen("wizardScreen");
