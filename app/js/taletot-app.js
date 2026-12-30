@@ -367,6 +367,8 @@ function pictureButton(kind, value, label, on, caption) {
 }
 function fitsKid(k) { return S.gender === "nonbinary" || k.girl === (S.gender === "girl"); }
 function wordRow(value, word, face, on) {
+  /* Four words break as two and two, so no word is left alone on a line. */
+  var w = word.split(" "); if (w.length === 4) word = w[0] + "\u00a0" + w[1] + " " + w[2] + "\u00a0" + w[3];
   return '<button type="button" class="word-row" data-value="' + value + '" aria-pressed="' + on + '">' + facePic(face) + "<span>" + esc(word) + "</span></button>";
 }
 /* A bigger picture opens right under the word that was tapped. */
@@ -457,10 +459,10 @@ $("lookNext").addEventListener("click", nextStep);
 
 /* ---------- pick a story by picture ---------- */
 var STORY_CARDS = [
-  { group: "Every day", list: [["habits-bedtime", "Bedtime and brushing teeth", "sleep-tight"], ["habits-food", "Trying new foods", "food-taste"], ["screen-time", "When screen time is over", "feelings"], ["manners-tidy", "Tidying up toys", "tidy-bin"]] },
+  { group: "Every day", list: [["habits-bedtime", "Bedtime and brushing teeth", "sleep-tight"], ["habits-food", "How to try a new food", "food-taste"], ["screen-time", "When screen time is over", "feelings"], ["manners-tidy", "Tidying up toys", "tidy-bin"]] },
   { group: "Big feelings", list: [["control-tantrums", "Tantrums and big feelings", "tower-fall"], ["control-calm", "Calming down", "calm-breath"], ["control-store-toy", "Wanting a toy at the store", "store-toy"], ["school-try", "Not giving up", "tie-shoes"]] },
-  { group: "Hard moments", list: [["memory-loss", "When a grandparent forgets", "listening"], ["new-baby", "A new baby", "parents-hug"], ["dentist", "A visit to the dentist", "dentist-hello"], ["first-day", "The first day of school", "door-wave"]] },
-  { group: "Getting along", list: [["manners-please", "Please and thank you", "apple"], ["manners-share", "Sharing and taking turns", "play-blocks"], ["manners-listen", "Listening the first time", "puzzle"], ["saying-sorry", "Saying sorry", "tower-fall"], ["social-friend", "Making friends", "friends"], ["school-focus", "Paying attention at school", "school-desk"]] }
+  { group: "Hard moments", list: [["memory-loss", "A grandparent who forgets", "listening"], ["new-baby", "A new baby", "parents-hug"], ["dentist", "A visit to the dentist", "dentist-hello"], ["first-day", "The first day of school", "door-wave"]] },
+  { group: "Getting along", list: [["manners-please", "Please and thank you", "apple"], ["manners-share", "Sharing and taking turns", "play-blocks"], ["manners-listen", "How to listen the first time", "puzzle"], ["saying-sorry", "Saying sorry", "tower-fall"], ["social-friend", "Making friends", "friends"], ["school-focus", "How to focus at school", "school-desk"]] }
 ];
 function storyName(key) {
   var name = "";
@@ -594,7 +596,7 @@ $("generateBtn").addEventListener("click", function () {
     $("saveStatus").textContent = !kept ? "Download your book before you close this page. This device has no room to keep it in My Books."
       : childPhoto() || family.some(function (p) { return p.face; })
       ? "Download your book before you close this page. We don't keep your photos, so My Books saves it without them."
-      : "Saved in My Books on the first page. It stays on this device.";
+      : "Saved in My Books on the first page.";
     confetti();
   }).catch(function (e) {
     /* Never leave anyone waiting on a screen that cannot finish. */

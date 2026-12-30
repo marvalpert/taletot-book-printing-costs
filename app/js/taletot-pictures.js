@@ -10,28 +10,28 @@ function $(id) { return document.getElementById(id); }
 /* ================= THE CHILDREN =================
    moms, dads, grandma, grandpa and friend are files in assets/family. */
 var STARS = [
-  { id: "girl-red", girl: true, name: "Curly red hair", moms: ["fam1-3", "fam7-3"], dads: ["fam1-4", "fam7-4"], grandma: "fam1-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
-  { id: "girl-haitian", girl: true, name: "Black natural puff", moms: ["haitian-a-3", "fam2-3"], dads: ["haitian-a-4", "fam2-4"], grandma: "haitian-a-5", grandpa: "haitian-a-6", friend: "family/haitian-k-4" },
-  { id: "girl-chinese", girl: true, name: "Black bob with bangs", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-5" },
+  { id: "girl-red", girl: true, name: "Bright red curly hair", moms: ["fam1-3", "fam7-3"], dads: ["fam1-4", "fam7-4"], grandma: "fam1-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
+  { id: "girl-haitian", girl: true, name: "Big black curly puff", moms: ["haitian-a-3", "fam2-3"], dads: ["haitian-a-4", "fam2-4"], grandma: "haitian-a-5", grandpa: "haitian-a-6", friend: "family/haitian-k-4" },
+  { id: "girl-chinese", girl: true, name: "Short black hair, bangs", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-5" },
   { id: "girl-mexican", girl: true, name: "Long dark brown hair", moms: ["puerto-rican-a-3", "fam5-3"], dads: ["fam5-4", "mexican-a-2"], grandma: "mexican-a-5", grandpa: "mexican-a-6", friend: "family/mexican-k-4" },
-  { id: "boy-blond", girl: false, name: "Short blond hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/girl-red-wave" },
-  { id: "boy-black", girl: false, name: "Short black locs", moms: ["black-american-a-3", "fam2-3"], dads: ["black-american-a-4", "black-american-a-2"], grandma: "black-american-a-5", grandpa: "black-american-a-6", friend: "family/black-american-k-4" },
-  { id: "boy-indian", girl: false, name: "Wavy black hair", moms: ["indian-a-3", "fam4-3"], dads: ["indian-a-4", "indian-a-2"], grandma: "indian-a-5", grandpa: "indian-a-6", friend: "family/indian-k-5" },
-  { id: "boy-chinese", girl: false, name: "Short black hair", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-4" },
+  { id: "boy-blond", girl: false, name: "Short, light blond hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/girl-red-wave" },
+  { id: "boy-black", girl: false, name: "Short hair, black locs", moms: ["black-american-a-3", "fam2-3"], dads: ["black-american-a-4", "black-american-a-2"], grandma: "black-american-a-5", grandpa: "black-american-a-6", friend: "family/black-american-k-4" },
+  { id: "boy-indian", girl: false, name: "Short wavy black hair", moms: ["indian-a-3", "fam4-3"], dads: ["indian-a-4", "indian-a-2"], grandma: "indian-a-5", grandpa: "indian-a-6", friend: "family/indian-k-5" },
+  { id: "boy-chinese", girl: false, name: "Short, soft black hair", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-4" },
   { id: "girl-albanian", girl: true, name: "Long wavy brown hair", moms: ["spanish-a-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "spanish-a-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
-  { id: "girl-native-american", girl: true, name: "Long brown braids", moms: ["filipino-a-3", "spanish-a-3"], dads: ["fam5-4", "fam4-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/boy-native-american-wave" },
+  { id: "girl-native-american", girl: true, name: "Long brown hair, braids", moms: ["filipino-a-3", "spanish-a-3"], dads: ["fam5-4", "fam4-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/boy-native-american-wave" },
   { id: "boy-native-american", girl: false, name: "Wavy dark brown hair", moms: ["filipino-a-3", "spanish-a-3"], dads: ["fam5-4", "fam4-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/girl-native-american-wave" },
-  { id: "girl-arab", girl: true, name: "Long wavy light brown hair", moms: ["spanish-a-3", "fam6-3"], dads: ["fam6-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "fam6-6", friend: "cast/boy-arab-wave" },
-  { id: "boy-arab", girl: false, name: "Dark brown curls", moms: ["spanish-a-3", "fam6-3"], dads: ["fam6-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "fam6-6", friend: "cast/girl-arab-wave" },
-  { id: "girl-dominican", girl: true, name: "Two curly puffs", moms: ["puerto-rican-a-3", "brazilian-a-3"], dads: ["brazilian-a-4", "haitian-a-4"], grandma: "puerto-rican-a-5", grandpa: "brazilian-a-6", friend: "cast/boy-dominican-wave" },
-  { id: "boy-dominican", girl: false, name: "Short brown curls", moms: ["puerto-rican-a-3", "brazilian-a-3"], dads: ["brazilian-a-4", "haitian-a-4"], grandma: "puerto-rican-a-5", grandpa: "brazilian-a-6", friend: "cast/girl-dominican-wave" },
+  { id: "girl-arab", girl: true, name: "Wavy light brown hair", moms: ["spanish-a-3", "fam6-3"], dads: ["fam6-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "fam6-6", friend: "cast/boy-arab-wave" },
+  { id: "boy-arab", girl: false, name: "Dark brown curly hair", moms: ["spanish-a-3", "fam6-3"], dads: ["fam6-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "fam6-6", friend: "cast/girl-arab-wave" },
+  { id: "girl-dominican", girl: true, name: "Two big curly puffs", moms: ["puerto-rican-a-3", "brazilian-a-3"], dads: ["brazilian-a-4", "haitian-a-4"], grandma: "puerto-rican-a-5", grandpa: "brazilian-a-6", friend: "cast/boy-dominican-wave" },
+  { id: "boy-dominican", girl: false, name: "Short brown curly hair", moms: ["puerto-rican-a-3", "brazilian-a-3"], dads: ["brazilian-a-4", "haitian-a-4"], grandma: "puerto-rican-a-5", grandpa: "brazilian-a-6", friend: "cast/girl-dominican-wave" },
   { id: "boy-salvadoran", girl: false, name: "Short dark brown hair", moms: ["filipino-a-3", "puerto-rican-a-3"], dads: ["mexican-a-2", "fam5-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/girl-mexican-wave" },
-  { id: "girl-thai", girl: true, name: "Dark brown hair with bangs", moms: ["filipino-a-3", "chinese-a-2"], dads: ["vietnamese-a-4", "mexican-a-2"], grandma: "filipino-a-5", grandpa: "vietnamese-a-6", friend: "cast/boy-indonesian-wave" },
-  { id: "boy-indonesian", girl: false, name: "Short dark hair", moms: ["filipino-a-3", "chinese-a-2"], dads: ["vietnamese-a-4", "mexican-a-2"], grandma: "filipino-a-5", grandpa: "vietnamese-a-6", friend: "cast/girl-thai-wave" },
+  { id: "girl-thai", girl: true, name: "Dark brown hair, bangs", moms: ["filipino-a-3", "chinese-a-2"], dads: ["vietnamese-a-4", "mexican-a-2"], grandma: "filipino-a-5", grandpa: "vietnamese-a-6", friend: "cast/boy-indonesian-wave" },
+  { id: "boy-indonesian", girl: false, name: "Short, neat dark hair", moms: ["filipino-a-3", "chinese-a-2"], dads: ["vietnamese-a-4", "mexican-a-2"], grandma: "filipino-a-5", grandpa: "vietnamese-a-6", friend: "cast/girl-thai-wave" },
   { id: "girl-bangladeshi", girl: true, name: "Long wavy dark hair", moms: ["indian-a-3", "fam4-3"], dads: ["indian-a-4", "indian-a-2"], grandma: "indian-a-5", grandpa: "indian-a-6", friend: "cast/boy-indian-wave" },
-  { id: "boy-italian", girl: false, name: "Light brown curls", moms: ["spanish-a-3", "fam1-3"], dads: ["fam7-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "spanish-a-6", friend: "cast/girl-albanian-wave" },
-  { id: "girl-polish", girl: true, name: "Blond braids", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
-  { id: "girl-somali", girl: true, name: "Black curls with a headband", moms: ["black-american-a-3", "zimbabwean-a-3"], dads: ["ethiopian-a-4", "haitian-a-4"], grandma: "black-american-a-5", grandpa: "haitian-a-6", friend: "cast/boy-kenyan-wave" },
+  { id: "boy-italian", girl: false, name: "Light brown curly hair", moms: ["spanish-a-3", "fam1-3"], dads: ["fam7-4", "spanish-a-4"], grandma: "fam6-5", grandpa: "spanish-a-6", friend: "cast/girl-albanian-wave" },
+  { id: "girl-polish", girl: true, name: "Blond hair in braids", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
+  { id: "girl-somali", girl: true, name: "Curls with a headband", moms: ["black-american-a-3", "zimbabwean-a-3"], dads: ["ethiopian-a-4", "haitian-a-4"], grandma: "black-american-a-5", grandpa: "haitian-a-6", friend: "cast/boy-kenyan-wave" },
   { id: "boy-kenyan", girl: false, name: "Very short black hair", moms: ["zimbabwean-a-3", "fam2-3"], dads: ["haitian-a-4", "ethiopian-a-4"], grandma: "black-american-a-5", grandpa: "haitian-a-6", friend: "cast/girl-somali-wave" }
 ];
 var ANIMALS = [
@@ -152,6 +152,7 @@ var SCENES = {
   "dentist-breath": { place: "-dentist", pose: "calm", x: 1236, seated: true },
   "dentist-count": { place: "-dentist", pose: "calm", x: 1236, beside: "dentist", seated: true },
   "dentist-done":  { place: "dentist", pose: "jump", x: 880 },
+  "baby-song":     { place: "-living", pose: "calm", x: 640 },
   "goodbye":       { place: "-porch", pose: "wave" },
   "face":          { place: "park", pose: "wave", close: true },
   "cover-park":    { place: "park", pose: "jump", big: true },
@@ -292,8 +293,8 @@ function paintArt(path, width) {
   var a = readArt(path), scene = SCENES[a.scene] || SCENES["rainbow-wave"], animal = isAnimal(a.kid);
   var flip = scene.place[0] === "-", x = scene.x || 768, pose = scene.pose, things = (scene.things || []).slice(), littleOne = null;
   if (animal) pose = { sleep: "calm", pajamas: "wave" }[pose] || pose;
-  if (a.extra === "n" && (scene.beside === "both" || /^teddy/.test(a.scene))) {
-    var babyX = /^teddy/.test(a.scene) ? 480 : 1120;
+  if (a.extra === "n" && (scene.beside === "both" || /^(teddy|baby-song|listening)/.test(a.scene))) {
+    var babyX = /^teddy/.test(a.scene) ? 480 : /^baby-song/.test(a.scene) ? 925 : /^listening/.test(a.scene) ? 370 : 1120;
     if (animal) littleOne = { file: "cast/" + a.kid + "-calm", x: babyX, floor: 965, scale: 0.5 }; else things.push(["baby", babyX, 965, 290]);
   }
   if (a.extra === "s" && /^(feelings|listening|cover-living)(-2)?$/.test(a.scene)) things.push(["tablet", 430, 950, 260]);
@@ -354,7 +355,7 @@ function paintArt(path, width) {
 function artFocus(path) {
   var a = readArt(path), s = SCENES[a.scene] || {};
   if (s.seated) return { x: s.place[0] === "-" ? 1 : 0, y: 0.08 };
-  return /^dentist-hello/.test(a.scene) ? { x: 0.5, y: 0.72 } : null;
+  return s.beside ? { x: 0.5, y: 0.72 } : null;
 }
 /* A finished picture, ready to show or print. Each one is painted once. */
 function keptPicture(url) {
@@ -423,7 +424,7 @@ var TOPIC_IMGS = {
   "habits-bedtime":    ["rainbow-wave","parents-hug","bath","pajamas","brush-teeth","brush-teeth","teeth-done","read-chair","teddy","bed-moon","pajamas","tucked-in","sleep-tight","sleep-tight","bed-moon"],
   "school-focus":      ["door-wave","school-desk","calm-breath","proud-star","school-desk","puzzle","read-chair","tie-shoes","highfive","parents-hug","ball","friends","school-desk","door-wave","bed-moon"],
   "school-try":        ["tie-shoes","tie-shoes","feelings-pout","parents-hug","tie-shoes","proud-star","puzzle","blocks-table","proud-star","door-wave","tidy-bin","highfive","dance-clean","calm-breath","bed-moon"],
-  "new-baby":          ["rainbow-wave","parents-hug","listening","play-blocks","feelings-pout","read-chair","parents-hug!","teddy","calm-breath","puzzle","blocks-table","dance-clean","highfive","proud-star","bed-moon"],
+  "new-baby":          ["rainbow-wave","parents-hug","listening","play-blocks","feelings-pout","read-chair","parents-hug!","teddy","calm-breath","puzzle","blocks-table","baby-song","highfive","proud-star","bed-moon"],
   "screen-time":       ["teddy","listening","dance-clean","door-wave","feelings","listening!","parents-hug","calm-breath","proud-star","puzzle","blocks-table","rainbow-wave","highfive","swing","bed-moon"],
   "memory-loss":       ["parents-hug","play-blocks","listening","door-wave","feelings-pout","read-chair","listening!","teddy","calm-breath","rainbow-wave","blocks-table","proud-star","parents-hug!","highfive","bed-moon"],
   "dentist":           ["rainbow-wave","brush-teeth","feelings-pout","listening","read-chair","teeth-done","teddy","door-wave","dentist-hello","dentist-room","dentist-breath","dentist-count","dentist-done","parents-hug","bed-moon"],
@@ -446,7 +447,7 @@ var KEY_CATEGORY = {
   "apple": "eat", "ball": "park", "friends": "family", "feelings": "calm",
   "feelings-pout": "calm", "tower-fall": "play", "food-unsure": "eat", "food-taste": "eat",
   "bath": "sleep", "pajamas": "sleep", "teeth-done": "teeth", "swing": "park",
-  "dentist-hello": "dentist", "dentist-room": "dentist", "dentist-breath": "dentist", "dentist-count": "dentist", "dentist-done": "dentist",
+  "baby-song": "baby", "dentist-hello": "dentist", "dentist-room": "dentist", "dentist-breath": "dentist", "dentist-count": "dentist", "dentist-done": "dentist",
   "listening": "family", "tucked-in": "sleep", "sleep-tight": "sleep"
 };
 

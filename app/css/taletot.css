@@ -331,3 +331,6 @@ input[type="search"] { width: 100%; min-height: 60px; padding: 0 20px; border: 2
   #rootList .word-row { flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px 0; padding: 10px 6px; text-align: center; }
   #rootList .word-row span { flex: 1 0 100%; }
 }
+
+/* Small phones: no word of the headline is left alone on a line. */
+@media (max-width: 380px) { .hero h1 { font-size: 27px; } }

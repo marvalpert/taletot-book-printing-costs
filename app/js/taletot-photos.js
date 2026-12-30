@@ -173,7 +173,7 @@ $("familyStructure").addEventListener("change", function () { syncFamily(); });
    picks holds only what the parent changed. Until then the family is the Mom and
    Dad who match the child. */
 var picks = {}, picking = null;
-var ROLE_WORDS = { mom: "Mom", dad: "Dad", grandma: "Grandma", grandpa: "Grandpa", kid: "Brother or sister" };
+var ROLE_WORDS = { mom: "Mom", dad: "Dad", grandma: "Grandma", grandpa: "Grandpa", kid: "A brother or sister" };
 var ROLE_MOST = { mom: 2, dad: 2, grandma: 1, grandpa: 1, kid: 3 };
 function familyNow() {
   var k = kidById(S.look), first = { mom: [k.moms[0]], dad: [k.dads[0]] }, out = {};
@@ -198,7 +198,7 @@ function renderCast() {
       html += '<button type="button" class="cast-tile" data-role="' + r + '" data-at="' + i + '" aria-label="' + word + ". Change or remove." + '"><span class="cast-face">' + facePic(id) + "</span><strong>" + word + "</strong><span>Change</span></button>";
     });
     if (now[r].length < ROLE_MOST[r]) {
-      var add = now[r].length ? { mom: "Another mom", dad: "Another dad", kid: "Another one" }[r] : ROLE_WORDS[r];
+      var add = now[r].length ? { mom: "Another mom", dad: "Another dad", kid: "Another one" }[r] : ROLE_WORDS[r];
       html += '<button type="button" class="cast-tile add" data-role="' + r + '" data-at="' + now[r].length + '" aria-label="Add: ' + add + '"><span class="cast-face" aria-hidden="true">+</span><strong>' + add + "</strong><span>Add</span></button>";
     }
   });
