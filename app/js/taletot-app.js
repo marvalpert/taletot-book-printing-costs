@@ -666,7 +666,7 @@ function showArt(frame, p, alt, small) {
   frame.innerHTML = "";
   var img = document.createElement("img");
   waitFor(img, frame);
-  if (liveUrl(p)) { img.dataset.square = "1"; img.src = liveUrl(p); } else artImg(p.img, small).then(function (done) { img.src = done.src; }, function () { img.dispatchEvent(new Event("error")); }); img.alt = p.people ? "My Family: " + p.people.filter(Boolean).join(", ") : alt;
+  if (liveUrl(p)) { img.dataset.square = "1"; img.src = liveUrl(p); } else artImg(p.img, small).then(function (done) { if (done.focusOn) img.style.objectPosition = done.focusOn.x * 100 + "% " + done.focusOn.y * 100 + "%"; img.src = done.src; }, function () { img.dispatchEvent(new Event("error")); }); img.alt = p.people ? "My Family: " + p.people.filter(Boolean).join(", ") : alt;
   if (p.view) img.className = ["close-up", "close-up mirrored", "turned"][p.view - 1];
   frame.appendChild(img);
 }

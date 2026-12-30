@@ -104,7 +104,7 @@ function drawArt(ctx, img, view, x, y, w, h, radius, closeUpTop, top) {
   var dw = img.width * scale, dh = img.height * scale;
   ctx.save();
   roundedPath(ctx, x, y, w, h, radius || 0); ctx.clip();
-  var dx = x + (w - dw) / 2, dy = y + (h - dh) * (view ? closeUpTop || 0.8 : top || 0.4);
+  var keep = img.focusOn, dx = x + (w - dw) * (keep ? keep.x : 0.5), dy = y + (h - dh) * (keep ? keep.y : view ? closeUpTop || 0.8 : top || 0.4);
   if (view >= 2) { ctx.translate(2 * x + w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(img, dx, dy, dw, dh);
   ctx.restore();

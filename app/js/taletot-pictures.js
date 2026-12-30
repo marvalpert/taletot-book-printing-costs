@@ -148,9 +148,9 @@ var SCENES = {
   "highfive":      { place: "park", pose: "jump", x: 620, beside: "one" },
   "read-chair":    { place: "-living", pose: "read", x: 660, beside: "one" },
   "dentist-hello": { place: "dentist", pose: "wave", x: 830, beside: "dentist" },
-  "dentist-room":  { place: "dentist", pose: "wave", x: 900 },
-  "dentist-breath": { place: "-dentist", pose: "calm", x: 660 },
-  "dentist-count": { place: "-dentist", pose: "calm", x: 700, beside: "dentist" },
+  "dentist-room":  { place: "dentist", pose: "wave", x: 300, seated: true },
+  "dentist-breath": { place: "-dentist", pose: "calm", x: 1236, seated: true },
+  "dentist-count": { place: "-dentist", pose: "calm", x: 1236, beside: "dentist", seated: true },
   "dentist-done":  { place: "dentist", pose: "jump", x: 880 },
   "goodbye":       { place: "-porch", pose: "wave" },
   "face":          { place: "park", pose: "wave", close: true },
@@ -170,6 +170,7 @@ Object.keys(SCENES).forEach(function (k) {
   var s = SCENES[k], twin = {};
   Object.keys(s).forEach(function (p) { twin[p] = s[p]; });
   twin.place = s.place[0] === "-" ? s.place.slice(1) : "-" + s.place;
+  if (s.seated) twin.x = 1536 - s.x;
   twin.twin = true;
   SCENES[k + "-2"] = twin;
 });
@@ -258,6 +259,35 @@ function groupPlaces(grown, kids) {
   else { back = []; var from = Math.min(front[0] - 200, 768 - (grown - 1) * 132), to = 1536 - from; for (i = 0; i < grown; i++) back.push(from + (to - from) * i / (grown - 1)); }
   return { back: back, front: front, me: me };
 }
+/* The child leans back in the dentist's chair with a blanket over their legs.
+   The chair is part of the room's painting, so its near armrest is painted again on top. */
+var CHAIR = { hip: [232, 622], lean: 0.42, legs: 1.2,
+  /* [size, how much of the picture shows above the blanket] */
+  child: [1.2, 0.56], bear: [1.02, 0.56], bunny: [1.34, 0.64], owl: [0.74, 0.8],
+  arm: [[158, 566], [172, 552], [250, 545], [325, 546], [342, 558], [338, 574], [300, 579], [215, 584], [170, 588], [158, 580]] };
+function paintSeated(ctx, img, bg, flip, kid) {
+  var m = flip ? -1 : 1, hx = flip ? ART_W - CHAIR.hip[0] : CHAIR.hip[0], hy = CHAIR.hip[1], w = img.width, h = img.height, fit = CHAIR[kid] || CHAIR.child, k = fit[0] * 510 / h, cut = h * fit[1];
+  function part(turn, from, to) {
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(turn); ctx.scale(k, k);
+    ctx.drawImage(img, 0, from, w, to - from, -w / 2, from - cut, w, to - from); ctx.restore();
+  }
+  if (fit === CHAIR.child) part(-m * CHAIR.legs, h * 0.7, h);
+  part(-m * CHAIR.lean, 0, cut + 14);
+  ctx.save(); ctx.translate(hx, hy); ctx.scale(m * 1.13, 1.13); ctx.rotate(Math.PI / 2 - CHAIR.legs);
+  ctx.beginPath(); ctx.moveTo(-62, -58); ctx.bezierCurveTo(-10, -92, 60, -84, 120, -70); ctx.bezierCurveTo(160, -62, 182, -58, 196, -50);
+  ctx.bezierCurveTo(206, -10, 206, 34, 194, 74); ctx.bezierCurveTo(130, 92, 40, 92, -40, 70); ctx.bezierCurveTo(-74, 40, -78, -20, -62, -58); ctx.closePath();
+  var g = ctx.createLinearGradient(0, -90, 0, 92);
+  g.addColorStop(0, "#f8ecd2"); g.addColorStop(0.55, "#efdcb6"); g.addColorStop(1, "#d8bd8e");
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "rgba(92,66,44,0.75)"; ctx.stroke();
+  ctx.clip(); ctx.lineWidth = 9; ctx.strokeStyle = "rgba(84,146,140,0.55)";
+  [150, 172].forEach(function (x) { ctx.beginPath(); ctx.moveTo(x, -90); ctx.quadraticCurveTo(x + 14, 0, x, 95); ctx.stroke(); });
+  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(140,104,66,0.28)";
+  [[-30, 30, 40, 8], [-20, 56, 90, 40], [10, -50, 100, -40]].forEach(function (f) { ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.quadraticCurveTo((f[0] + f[2]) / 2, f[1] - 14, f[2], f[3]); ctx.stroke(); });
+  ctx.restore();
+  ctx.save(); if (flip) { ctx.translate(ART_W, 0); ctx.scale(-1, 1); }
+  ctx.beginPath(); CHAIR.arm.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.closePath(); ctx.clip();
+  ctx.drawImage(bg, 0, 0, ART_W, ART_H); ctx.restore();
+}
 function paintArt(path, width) {
   var a = readArt(path), scene = SCENES[a.scene] || SCENES["rainbow-wave"], animal = isAnimal(a.kid);
   var flip = scene.place[0] === "-", x = scene.x || 768, pose = scene.pose, things = (scene.things || []).slice(), littleOne = null;
@@ -278,11 +308,11 @@ function paintArt(path, width) {
     cast.forEach(function (g) { g.at = g.front ? spots.shift() : group.back.shift(); });
   }
   cast.forEach(function (g, i) {
-    var gx = g.at !== undefined ? g.at : scene.beside === "both" ? (cast.length === 1 ? 960 : [545, 1000][i]) : x + side * (pose === "eat" ? 330 : pose === "sleep" ? 350 : 275);
+    var gx = g.at !== undefined ? g.at : scene.beside === "both" ? (cast.length === 1 ? 960 : [545, 1000][i]) : x + side * (scene.seated ? 400 : pose === "eat" ? 330 : pose === "sleep" ? 350 : 275);
     /* Grown-ups stand a step behind the child. A friend stands level. */
     figures.push({ file: g.file, x: gx, floor: scene.beside === "friend" ? floor : g.front ? floor - 6 : floor - 28, scale: g.scale || 1, back: scene.beside !== "friend" && !g.front });
   });
-  figures.push({ file: "cast/" + a.kid + "-" + pose, x: x, floor: pose === "jump" ? floor - 75 : floor + (pose === "sleep" ? 15 : 0), scale: scene.close ? 2.1 : scene.big ? 1.45 : pose === "sleep" ? 0.82 : 1, jump: pose === "jump", kid: true });
+  figures.push({ file: "cast/" + a.kid + "-" + pose, x: x, floor: pose === "jump" ? floor - 75 : floor + (pose === "sleep" ? 15 : 0), scale: scene.close ? 2.1 : scene.big ? 1.45 : pose === "sleep" ? 0.82 : 1, jump: pose === "jump", kid: true, seated: scene.seated });
   things.forEach(function (t) { figures.push({ file: "things/" + t[0], x: t[1], floor: t[2], height: t[3] }); });
   if (littleOne) figures.push(littleOne);
   figures.sort(function (p, q) { return (p.back ? 0 : 1) - (q.back ? 0 : 1) || (p.jump ? floor : p.floor) - (q.jump ? floor : q.floor); });
@@ -291,10 +321,10 @@ function paintArt(path, width) {
     c.width = width; c.height = Math.round(ART_H * s);
     ctx.scale(s, s); ctx.imageSmoothingQuality = "high";
     /* The camera steps closer when fewer people are in the picture. */
-    var near = scene.close ? 1 : scene.beside ? 1.08 : pose === "sleep" ? 1.17 : scene.big ? 1.1 : scene.twin ? 1.6 : 1.32;
+    var near = scene.seated ? (scene.beside ? 1.2 : 1.46) : scene.close ? 1 : scene.beside ? 1.08 : pose === "sleep" ? 1.17 : scene.big ? 1.1 : scene.twin ? 1.6 : 1.32;
     var lefts = figures.map(function (f, i) { return f.x - imgs[i + 1].width * (f.height ? f.height / imgs[i + 1].height : f.scale) / 2; }), rights = figures.map(function (f, i) { return 2 * f.x - lefts[i]; });
     var middle = (Math.min.apply(null, lefts) + Math.max.apply(null, rights)) / 2;
-    var half = ART_W / near / 2, cx = Math.max(half, Math.min(ART_W - half, middle)), bottom = scene.beside ? 990 : near > 1 ? 1012 : ART_H;
+    var half = ART_W / near / 2, cx = Math.max(half, Math.min(ART_W - half, middle)), bottom = scene.seated && !scene.beside ? 925 : scene.beside ? 990 : near > 1 ? 1012 : ART_H;
     ctx.scale(near, near); ctx.translate(half - cx, ART_H / near - bottom);
     var bg = imgs[0], zoom = scene.close || scene.big ? 1.15 : 1;
     ctx.save();
@@ -305,6 +335,7 @@ function paintArt(path, width) {
     figures.forEach(function (f, i) {
       var img = imgs[i + 1], k = f.height ? f.height / img.height : f.scale, w = img.width * k, h = img.height * k;
       var foot = f.kid && scene.close ? 1330 : f.kid && scene.big ? f.floor + 40 : f.floor;
+      if (f.seated) { paintSeated(ctx, img, bg, flip, a.kid); return; }
       /* A soft shadow on the floor, so nobody floats. */
       var sw = Math.min(w * 0.62, 330), sy = (f.jump ? floor + 10 : foot - 6);
       ctx.save(); ctx.translate(f.x + 12, sy); ctx.scale(1, 0.16);
@@ -317,6 +348,13 @@ function paintArt(path, width) {
     });
     return c;
   });
+}
+/* Which part of a picture to keep when a page trims it, from 0 (left, top) to 1 (right, bottom).
+   Only for scenes where trimming evenly would cut into somebody. */
+function artFocus(path) {
+  var a = readArt(path), s = SCENES[a.scene] || {};
+  if (s.seated) return { x: s.place[0] === "-" ? 1 : 0, y: 0.08 };
+  return /^dentist-hello/.test(a.scene) ? { x: 0.5, y: 0.72 } : null;
 }
 /* A finished picture, ready to show or print. Each one is painted once. */
 function keptPicture(url) {
@@ -338,7 +376,7 @@ function artImg(path, width) {
         c.width = c.height = 0;
         if (!b) { reject(new Error("This device ran out of room for the picture.")); return; }
         var img = new Image();
-        img.onload = function () { resolve(img); }; img.onerror = reject;
+        img.onload = function () { img.focusOn = artFocus(path); resolve(img); }; img.onerror = reject;
         img.src = URL.createObjectURL(b);
       }, "image/jpeg", 0.92);
     });
@@ -456,7 +494,7 @@ function choosePicture(files, scoreOf) {
   pictureUses[best] = { count: used.count + 1, last: pagesPlaced };
   pagesPlaced += 1;
   /* A close-up would cut off a grown-up's head, so those pictures are only turned around. */
-  return { img: best, view: SCENES[readArt(best).scene].beside ? (used.count ? 3 : 0) : Math.min(used.count, 2) };
+  return { img: best, view: SCENES[readArt(best).scene].beside || SCENES[readArt(best).scene].seated ? (used.count ? 3 : 0) : Math.min(used.count, 2) };
 }
 /* A "!" after a picture name means: use this one even if it was used before. */
 function pickKidImg(wanted) {
