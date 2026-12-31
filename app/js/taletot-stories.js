@@ -81,7 +81,7 @@ var STORIES = {
       "Two kids, one ball. Taking turns makes the game fair.",
       "Waiting for a turn is hard… but {name} can wait and watch.",
       "“Your turn!” says {name} — and a new friend smiles.",
-      "{family} sees {name} sharing and feels so proud.",
+      "{family} is so proud to see {name} share.",
       "Even Teddy gets a turn with the favorite truck.",
       "Sharing does not mean losing. It means playing together.",
       "Piece by piece, the puzzle grows — one turn each.",
@@ -101,7 +101,7 @@ var STORIES = {
       "Around the corner is the toy aisle — bright, shiny, wonderful!",
       "There it is! The most amazing toy {name} has ever seen.",
       "“Can we buy this? Please, please?” asks {name}.",
-      "{family} kneels down. “Today we are only buying what is on our list.”",
+      "{family} says softly, “Today we are only buying what is on our list.”",
       "Big feelings bubble up. Waiting is so hard.",
       "{name} wants to cry and stomp. The feelings feel too big.",
       "Slow breath in… slow breath out. {name} is calming down.",
@@ -181,26 +181,26 @@ var STORIES = {
     ] },
   "habits-bedtime": { title: "Brushing Teeth & Going to Bed", note: {
     lesson: "A bedtime routine in the same order every night helps the body get sleepy — and two minutes of brushing keeps teeth strong and sparkly.",
-    talk: "Ask your child to tell you the routine in order: bath, pajamas, teeth, story, bed. Knowing the steps makes bedtime feel predictable and safe.",
+    talk: "Ask your child to tell you the routine in order: teeth, bath, pajamas, story, bed. Knowing the steps makes bedtime feel predictable and safe.",
     practice: "Make a picture chart of the routine together and hang it where your child can check off each step. Brush together so they can copy you for the full two minutes.",
     deal: "Same steps, same order, same time — every night, weekends too. A routine that never changes becomes a signal the body learns to trust. If your child calls out or climbs out of bed, respond the same calm, brief, slightly boring way each time: a quick reassurance and back to bed. Negotiation, excitement, or an extra story “just tonight” all teach that bedtime rules bend — and children test bending rules." },
     beats: [
-      "The sun is setting. {name}'s day of playing is almost done.",
-      "{family} says, “Bath time, pajamas, then teeth!”",
-      "Splash, splash! Bath time is bubbly fun.",
-      "Pajamas on — soft, cozy, and ready for bed.",
-      "Time to brush teeth! {name} squeezes on a tiny dab of toothpaste.",
-      "Brush up, brush down, brush all around — two whole minutes!",
-      "Sparkly clean teeth! The sugar bugs don't stand a chance.",
-      "{family} reads one story — just one — in the big cozy chair.",
-      "Teddy is tucked in. The blanket is tucked in. {name} is tucked in.",
-      "The moon peeks in to say goodnight.",
-      "Yawns are coming. Eyes are getting heavy.",
-      "“I love you,” whispers {family}. “Sleep well.”",
-      "Sleeping helps {name} grow, learn, and feel happy tomorrow.",
-      "The stars keep watch while {name} sleeps.",
-      "Goodnight, {name}. Goodnight, teeth. Goodnight, moon."
-    ] },
+    "The sun is setting. {name}'s day of playing is almost done.",
+    "{family} says, “Teeth, bath time, then pajamas!”",
+    "Time to brush teeth! {name} squeezes on a tiny dab of toothpaste.",
+    "Brush up, brush down, brush all around — two whole minutes!",
+    "Sparkly clean teeth! The sugar bugs don't stand a chance.",
+    "Splash, splash! Bath time is bubbly fun.",
+    "Pajamas on — soft, cozy, and ready for bed.",
+    "{family} reads one story — just one — in the big cozy chair.",
+    "Teddy is tucked in. The blanket is tucked in. {name} is tucked in.",
+    "The moon peeks in to say goodnight.",
+    "Yawns are coming. Eyes are getting heavy.",
+    "“I love you,” whispers {family}. “Sleep well.”",
+    "Sleeping helps {name} grow, learn, and feel happy tomorrow.",
+    "The stars keep watch while {name} sleeps.",
+    "Goodnight, {name}. Goodnight, teeth. Goodnight, moon."
+  ] },
   "school-focus": { title: "Paying Attention & Doing Homework", note: {
     lesson: "Paying attention is a skill that grows with practice — and a quiet spot, a listening body, and work-before-play make homework much easier.",
     talk: "Ask what helps your child focus and what makes it hard. Their answers will tell you how to set up homework time at home.",
@@ -458,7 +458,7 @@ var PRINCIPLES_SHORT = [
    one person (“Mom and Dad”), the verb has to change to match. */
 var PLURAL_VERBS = { is: "are", has: "have", believes: "believe", calls: "call", cheers: "cheer", gives: "give",
   hears: "hear", kneels: "kneel", makes: "make", notices: "notice", practices: "practice", reads: "read",
-  says: "say", sees: "see", shows: "show", sits: "sit", smiles: "smile", stays: "stay", asks: "ask" };
+  says: "say", whispers: "whisper", sees: "see", shows: "show", sits: "sit", smiles: "smile", stays: "stay", asks: "ask" };
 function familyIsPlural() { return /\s(and|&)\s|,/.test(familyLabel()); }
 
 /* ================= TODDLER WORDS (ages 1 to 3) =================
@@ -482,7 +482,7 @@ var TODDLER = {
   "habits-food": [
     "Yum, yum! Time for dinner.", "Look! What is that? It's green!", "“No, no,” says {name}.", "“Just one little taste,” says {family}.", "Lick, lick. Hmm!", "Crunch, crunch, crunch!", "One more bite!", "“Yay, {name}! You tried it!”", "Good food helps {name} grow.", "Do you like it? Try it again soon.", "Crunchy carrots! Crunch, crunch!", "One little bite is brave.", "{name} tries new foods!", "All done! Yum, yum.", "Night-night, full tummy. Night-night, {name}."],
   "habits-bedtime": [
-    "Bye-bye, sun! The day is done.", "“Bath time!” says {family}.", "Splash, splash! Pop, pop, bubbles!", "Pajamas on. So soft!", "Here is the toothbrush. Open wide!", "Brush, brush, brush!", "Look! Shiny teeth!", "One book with {family}.", "Teddy is in bed. {name} is in bed.", "Hello, moon!", "Yawn! {name} is sleepy.", "“I love you,” says {family}.", "Shh. {name} is sleeping.", "Twinkle, twinkle, little stars.", "Night-night, teeth. Night-night, {name}."],
+    "Bye-bye, sun! The day is done.", "“Teeth, then bath time!” says {family}.", "Here is the toothbrush. Open wide!", "Brush, brush, brush!", "Look! Shiny teeth!", "Splash, splash! Pop, pop, bubbles!", "Pajamas on. So soft!", "One book with {family}.", "Teddy is in bed. {name} is in bed.", "Hello, moon!", "Yawn! {name} is sleepy.", "“I love you,” says {family}.", "Shh. {name} is sleeping.", "Twinkle, twinkle, little stars.", "Night-night, teeth. Night-night, {name}."],
   "school-focus": [
     "Hello, school! {name} is here.", "Shh! Time to listen.", "Look! A butterfly! Now look back.", "{name} looks and listens.", "All done! Good work!", "Home again. Time to sit and draw.", "{family} sits with {name}.", "Oops! Try again.", "Hooray! {name} did it!", "“Good job, {name}!”", "Now we play ball!", "{name} shows a friend.", "Eyes look. Ears listen.", "Books go in the bag.", "Night-night, books. Night-night, {name}."],
   "school-try": [

@@ -201,7 +201,15 @@ function paintStory(ctx, page, img, W, H, m, u, wide) {
 }
 function paintGrownUps(ctx, page, img, qr, W, H, m, u, wide) {
   var ratio = img.width / img.height, artH, artW, box;
-  if (wide) {
+  if (page.draw) {
+    /* An empty frame to draw in takes the place of the picture. */
+    artW = wide ? W * 0.46 : W - 2 * m; artH = wide ? H - 2 * m : H * 0.44;
+    ctx.fillStyle = "#ffffff"; roundedPath(ctx, m, m, artW, artH, 0.25 * u); ctx.fill();
+    ctx.lineWidth = 0.03 * u; ctx.strokeStyle = ACCENT; ctx.setLineDash([0.12 * u, 0.09 * u]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = "800 " + 0.2 * u + "px Nunito, Arial, sans-serif"; ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("Draw your picture here", m + artW / 2, m + 0.32 * u);
+    box = wide ? { x: m + artW + 0.4 * u, y: m, w: W - 2 * m - artW - 0.4 * u, h: H - 2.1 * m } : { x: m, y: m + artH + 0.25 * u, w: W - 2 * m, h: H - artH - 2 * m - 0.35 * u };
+  } else if (wide) {
     artW = W * 0.25; artH = Math.min(H - 2 * m, artW / Math.min(ratio, 0.95));
     drawArt(ctx, img, page.view, m, m, artW, artH, 0.25 * u);
     box = { x: m + artW + 0.4 * u, y: m, w: W - 2 * m - artW - 0.4 * u, h: H - 2.1 * m };

@@ -4,15 +4,32 @@
 /* ================= STATE ================= */
 var S = {
   name: "", age: "preschool", gender: "",      /* gender: girl, boy or nonbinary (words only) */
-  roots: [],                                    /* backgrounds, as words from ROOTS */
+  roots: [],                                    /* looks, as words from ROOTS */
   star: "girl", look: "",                       /* look is the id of the painted child */
   family: "mom-dad", parentNames: "", siblings: "",
   mode: "likeness", animal: "bunny", topic: "", pet: "",
   childWay: ""                                  /* "photo" (I have a picture) or "ours" */
 };
 function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
+/* "mom dad", "Mom, Dad" and "Mom and Dad" all become "Mom and Dad". */
+var GROWN_UP_WORD = /^(mom|mommy|mama|mum|mummy|dad|daddy|papa|grandma|grandpa|nana|papi|mami|abuela|abuelo)$/i;
+function namesIn(texts) {
+  var out = [];
+  texts.forEach(function (t) {
+    t.split(/\s*[,;&\n]\s*|\s+and\s+/i).forEach(function (n) {
+      n = n.trim().replace(/\s+/g, " ").replace(/^and /i, "");
+      var words = n.split(" ");
+      (words.length > 1 && words.every(function (w) { return GROWN_UP_WORD.test(w); }) ? words : [n]).forEach(function (w) { if (w) out.push(w.charAt(0).toUpperCase() + w.slice(1)); });
+    });
+  });
+  return out;
+}
+function nameList(texts) {
+  var n = namesIn(texts);
+  return n.length < 3 ? n.join(" and ") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+}
 function familyLabel() {
-  if (S.parentNames.trim()) return S.parentNames.trim();
+  if (S.parentNames.trim()) return nameList([S.parentNames]);
   var f = readFamily(S.family);
   if (f) {
     var words = ["Mom", "Mama"].slice(0, f.mom.length).concat(["Dad", "Papa"].slice(0, f.dad.length));
@@ -136,7 +153,11 @@ function renderShelf() {
       + '<button type="button" class="btn secondary sc-remove">Remove</button></div>';
     card.querySelector(".sc-title").textContent = b.title || "My TaleTot";
     card.querySelector(".sc-open").addEventListener("click", function () { openBook(b.id); });
-    card.querySelector(".sc-remove").addEventListener("click", function () { removeBook(b.id); });
+    card.querySelector(".sc-remove").addEventListener("click", function () {
+      /* The first tap asks, the second tap removes. */
+      if (this.dataset.sure) { removeBook(b.id); return; }
+      this.dataset.sure = "1"; this.textContent = "Tap again to remove";
+    });
     grid.appendChild(card);
   });
   showPictures(grid);
@@ -233,8 +254,12 @@ var BOOK_URL = "https://caregiversinfo.com/book";
 var QR_FILE = "assets/images/qr-book.png";
 function elderName() { return $("elderName").value.trim() || "Grandma"; }
 function fillText(t) {
+  /* The grandparent who forgets can be the child's only grown-up, and then speaks for themselves. */
+  if (familyLabel().toLowerCase() === elderName().toLowerCase()) t = t.replace("{elder}'s brain is", "My brain is").replace("No, no. {elder} is sick", "No, no. I am sick");
   if (familyIsPlural()) {
-    t = t.replace(/\{family\} ([a-z]+)/g, function (all, verb) { return "{family} " + (PLURAL_VERBS[verb] || verb); });
+    /* "Mom and Dad say", but "a hug from Mom and Dad makes". */
+    t = t.replace(/((?:with|from) )?\{family\} ([a-z]+)/g, function (all, before, verb) { return before ? all : "{family} " + (PLURAL_VERBS[verb] || verb); })
+      .replace(/([a-z]+) \{family\}/g, function (all, verb) { return /^(says|asks|whispers)$/.test(verb) ? PLURAL_VERBS[verb] + " {family}" : all; });
   }
   return t.replace(/\{name\}/g, function () { return S.name; }).replace(/\{family\}/g, familyLabel).replace(/\{elder\}/g, elderName);
 }
@@ -253,9 +278,14 @@ function buildBook(family) {
   }
   /* Toddlers get one short line on each page. */
   if (S.age === "toddler") story = { beats: custom ? toddlerCustomBeats(custom) : TODDLER[topicKey], note: story.note };
+  /* Older children get two lines. */
+  else story = { beats: story.beats.map(function (b, i) { return (b + " " + MORE[topicKey][i]).replace(b + " “", /”$/.test(b) ? b.slice(0, -1) + " " : b + " “"); }), note: story.note };
+  var todo = ACTIVITIES[topicKey];
   bookPages = [];
   startPicking(story.beats.map(function (b, i) { return pageImgKey(topicKey, i); }));
   function pick(key) { return pickKidImg(key); }
+  /* The tips show a moment from this same story, turned around. */
+  function helpPicture(n) { return { img: sceneArt(pageImgKey(topicKey, todo.pics[n])), view: 3 }; }
   function addPage(page, picture) { page.img = picture.img; page.view = picture.view; bookPages.push(page); }
 
   title = fillText(title);
@@ -267,20 +297,20 @@ function buildBook(family) {
   var coverLine = S.siblings.trim() ? "With love for " + S.siblings.trim() + ", too." : "";
   var country = $("homeCountry").value;
   if (country && country !== "your home country") coverLine += (coverLine ? " " : "") + "With family roots in " + country + ".";
-  else if (!country && rootsLine()) coverLine += (coverLine ? " " : "") + "With " + rootsLine() + " roots.";
   if (cast.length) coverLine += (coverLine ? " " : "") + "Also starring " + cast.join(", ") + ".";
   addPage({ title: title, cover: true, byName: "A TaleTot made for " + S.name, text: coverLine ? coverLine + " By Marv Alpert." : "By Marv Alpert" },
     { img: coverArt(), view: 0 });
 
-  /* The My Family page takes the place of "Eight Ideas That Help", so the book
-     always has 20 pages. Those ideas are still on the website. */
+  /* The My Family page takes the place of the activity page, so the book
+     always has 20 pages. One activity then moves to the "At Home" page. */
   if (family.length) addPage({ title: "My Family", people: family.map(function (p) { return p.name.trim(); }) }, { img: sceneArt("rainbow-wave"), view: 0 });
   story.beats.forEach(function (text, i) {
     addPage({ title: title, text: fillText(text) }, pick(pageImgKey(topicKey, i)));
   });
-  addPage({ title: "For Grown-Ups: Talking About It", blocks: [["The lesson.", note.lesson], ["Talk about it.", note.talk], ["Practice together.", note.practice]] }, pick("listening"));
-  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : rootsLine() ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from your " + rootsLine() + " roots."]] : []) }, pick("dance-clean"));
-  if (!family.length) addPage({ title: "Eight Ideas That Help", tight: true, blocks: PRINCIPLES_SHORT }, pick("read-chair"));
+  addPage({ title: "For Grown-Ups: Talking About It", blocks: [["The lesson.", note.lesson], ["Talk about it.", note.talk], ["Practice together.", note.practice]] }, helpPicture(0));
+  addPage({ title: "For Grown-Ups: At Home", blocks: [["", note.deal]].concat(country ? [["Share your roots.", "Teach " + S.name + " a song, a food or a word from " + country + "."]] : []).concat(family.length ? [["Do it together.", fillText(todo.list[1])]] : []) }, helpPicture(1));
+  if (!family.length) addPage({ title: "Let's Do It Together", draw: true, blocks: [["Draw it.", "Draw " + fillText(todo.list[0])], ["Make it.", fillText(todo.list[1])], ["Play it.", fillText(todo.list[2])]]
+    .concat(S.siblings.trim() ? [["Everyone can play.", "Ask " + S.siblings + " to join in."]] : []) }, helpPicture(0));
   addPage({ title: "Made With Love by Marv", qr: true, blocks: [
     ["", "Marv Alpert taught 4th grade and studied to be a school psychologist. He made TaleTot as a free gift to families."],
     ["Know someone caring for a person with memory loss?", "Marv's book, “Alzheimer's Caregiving With Love, Laughter, and a Plan,” was written with Bruce Howell for them."],
@@ -305,7 +335,41 @@ function stepList() {
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
   window.scrollTo(0, 0);
+  rememberPlace();
 }
+/* ---------- the browser's own Back button ----------
+   Each question, and the open book, is a place the browser can go back to. */
+var places = [], placeAt = -1, placeTimer = 0;
+function placeNow() {
+  var on = document.querySelector(".screen.active").id;
+  return on === "wizardScreen" ? "step:" + step : on;
+}
+function rememberPlace() {
+  clearTimeout(placeTimer);
+  placeTimer = setTimeout(function () {
+    var now = placeNow();
+    if (now === "thinkingScreen" || now === places[placeAt]) return;
+    try {
+      if (placeAt > 0 && places[placeAt - 1] === now) { history.back(); return; }
+      places = places.slice(0, placeAt + 1).concat(now);
+      history[placeAt < 0 ? "replaceState" : "pushState"]({ taletot: placeAt + 1, place: now }, "");
+      placeAt += 1;
+    } catch (e) { /* some previews don't allow this, and the buttons on the page still work */ }
+  }, 0);
+}
+window.addEventListener("popstate", function (e) {
+  var s = e.state;
+  if (!s || s.taletot === undefined) return;
+  document.querySelectorAll("dialog[open]").forEach(function (d) { if (d.id !== "waitBox" || !$("waitDone").hidden) d.close(); });
+  var known = places[s.taletot] === s.place;
+  placeAt = s.taletot;
+  if (!known) { places = []; for (var i = 0; i <= placeAt; i++) places.push(i === placeAt ? s.place : ""); }
+  if (placeNow() === s.place) return;
+  var id = s.place.slice(5);
+  if (/^step:/.test(s.place) && known && stepList().indexOf(id) >= 0) { showScreen("wizardScreen"); gotoStep(id); }
+  else if (s.place === "readerScreen" && bookPages.length) { showScreen("readerScreen"); renderPage(); }
+  else { renderShelf(); showScreen("welcomeScreen"); }
+});
 function gotoStep(id) {
   var list = stepList(), at = list.indexOf(id);
   step = id;
@@ -322,6 +386,7 @@ function gotoStep(id) {
   if (id === "family") syncFamily();
   if (id === "faces") renderPeople();
   window.scrollTo(0, 0);
+  rememberPlace();
 }
 function nextStep() { var list = stepList(); gotoStep(list[list.indexOf(step) + 1]); }
 function backStep() {
@@ -384,7 +449,7 @@ function showStar(b) {
   showUnder(b, '<span class="word-pic"><img data-art="' + artKey("face", b.dataset.value) + '" data-width="480" alt="" /></span><p>This is ' + esc(S.name || "your child") + " on every&nbsp;page.</p>");
   showPictures($("starRow"));
 }
-/* ---------- the family's background, one or more ---------- */
+/* ---------- how the child should look, one or more. Only a picked country goes on the cover ---------- */
 var MOST_ROOTS = 4;
 function pickedRoots() { return ROOTS.filter(function (r) { return (S.roots || []).indexOf(r.word) >= 0; }); }
 function listWords(words, last) { return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " " + last + " " + words[words.length - 1]; }
@@ -543,9 +608,9 @@ $("hardLately").addEventListener("input", function () {
     S.topic = topic;
     $("customStoryIdea").value = "";
     syncStory();
-    hint.textContent = "We picked “" + storyName(topic) + "” for you. You can change it below.";
+    hint.textContent = "We picked “" + storyName(topic) + "” for you. You can change it above.";
   } else if (words.length > 3) {
-    hint.textContent = "No match yet. Tap the closest story below, or type your own idea at the bottom.";
+    hint.textContent = "No match yet. Tap the closest story above, or type your own idea below.";
   } else {
     hint.textContent = "";
   }
@@ -556,7 +621,7 @@ $("generateBtn").addEventListener("click", function () {
   S.name = $("childName").value.trim();
   S.family = familyChoice();
   S.parentNames = $("parentNames").value;
-  S.siblings = $("siblingDetails").value;
+  S.siblings = nameList(["siblingDetails", "sibling2", "sibling3"].map(function (id) { return $(id).value; }));
   S.pet = $("petName").value;
   if (!S.name) { gotoStep("name"); $("nameError").classList.add("show"); return; }
   /* One book a day. One more only with the code Marv emails back. */
@@ -643,10 +708,7 @@ function renderPage() {
   /* The QR code is a real image file (qr-book.png) sitting in
      the page — it always shows, no script or CDN needed. */
   $("qrBox").style.display = p.qr ? "flex" : "none";
-  $("prevBtn").disabled = currentPage === 1;
-  $("nextBtn").disabled = currentPage === bookPages.length;
-  $("prevBtn").style.opacity = currentPage === 1 ? "0.45" : "";
-  $("nextBtn").style.opacity = currentPage === bookPages.length ? "0.45" : "";
+  $("nextBtn").textContent = currentPage === bookPages.length ? "Read it again" : "Next";
   var dots = $("pageDots").children;
   for (var i = 0; i < dots.length; i++) dots[i].className = i === currentPage - 1 ? "now" : "";
 }
@@ -684,6 +746,7 @@ function buildOverview() {
   fillPageMenu();
   var grid = $("overviewGrid");
   grid.innerHTML = "";
+  grid.classList.remove("show"); $("overviewBtn").setAttribute("aria-pressed", "false");
   bookPages.forEach(function (p, i) {
     var b = document.createElement("button");
     b.type = "button";
@@ -697,25 +760,28 @@ function buildOverview() {
     grid.appendChild(b);
   });
 }
-$("prevBtn").addEventListener("click", function () { if (currentPage > 1) { currentPage--; renderPage(); } });
-$("nextBtn").addEventListener("click", function () { if (currentPage < bookPages.length) { currentPage++; renderPage(); } });
-$("menuBtn").addEventListener("click", function () { renderShelf(); showScreen("welcomeScreen"); });
-$("homeBtn").addEventListener("click", function () { renderShelf(); showScreen("welcomeScreen"); });
+/* Back and Next always do something: Back on the cover goes home, and Next on the last page starts over. */
+function goHome() { renderShelf(); showScreen("welcomeScreen"); }
+$("prevBtn").addEventListener("click", function () { if (currentPage > 1) { currentPage--; renderPage(); } else goHome(); });
+$("nextBtn").addEventListener("click", function () { currentPage = currentPage < bookPages.length ? currentPage + 1 : 1; renderPage(); });
+$("menuBtn").addEventListener("click", goHome);
+$("homeBtn").addEventListener("click", goHome);
 
 /* ================= A LOOK INSIDE =================
-   "When Bubbe Forgets", made by the same code as every other book, so the
+   "When Grandma Forgets", made by the same code as every other book, so the
    first page always shows what families really get. It is never saved. */
 var samplePages = [];
 var CAST_SHEETS = [["indian", "Indian"], ["ghanaian", "Ghanaian"], ["brazilian", "Brazilian"], ["korean", "Korean"], ["puerto-rican", "Puerto Rican"], ["black-american", "Black American"], ["ecuadorian", "Ecuadorian"], ["japanese", "Japanese"], ["haitian", "Haitian"], ["spanish", "Spanish"], ["filipino", "Filipino"], ["nigerian", "Nigerian"], ["guatemalan", "Guatemalan"], ["chinese", "Chinese"], ["zimbabwean", "Zimbabwean"], ["mexican", "Mexican"], ["vietnamese", "Vietnamese"], ["ethiopian", "Ethiopian"]];
 function makeSample() {
-  var mine = JSON.stringify(S);
+  var mine = JSON.stringify(S), typed = ["elderName", "customStoryIdea", "homeCountry"].map(function (id) { return $(id).value; });
+  $("customStoryIdea").value = ""; $("homeCountry").value = "";
   S.name = "Sam"; S.gender = "boy"; S.star = "boy"; S.look = "boy-blond"; S.age = "preschool";
   S.mode = "likeness"; S.topic = "memory-loss"; S.pet = ""; S.siblings = ""; S.roots = []; S.parentNames = ""; S.family = "mom-dad";
-  $("elderName").value = "Bubbe";
+  $("elderName").value = "Grandma";
   buildBook();
   samplePages = bookPages;
   bookPages = [];
-  $("elderName").value = "";
+  ["elderName", "customStoryIdea", "homeCountry"].forEach(function (id, i) { $(id).value = typed[i]; });
   S = JSON.parse(mine);
 }
 function startPage() {
@@ -733,6 +799,7 @@ function startPage() {
 function openSample(page) {
   makeSample();
   bookPages = samplePages;
+  S.name = "Sam";
   currentPage = page; buildOverview(); showScreen("readerScreen"); renderPage();
   $("saveStatus").textContent = "This is Sam's book. Tap Home to make your own.";
 }
@@ -752,7 +819,7 @@ $("gotoPrintBtn").addEventListener("click", function () {
   $("printBox").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.addEventListener("keydown", function (e) {
-  if (!$("readerScreen").classList.contains("active")) return;
+  if (!$("readerScreen").classList.contains("active") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
   if (e.key === "ArrowRight" && currentPage < bookPages.length) { currentPage++; renderPage(); }
   if (e.key === "ArrowLeft" && currentPage > 1) { currentPage--; renderPage(); }
 });

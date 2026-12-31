@@ -12,9 +12,33 @@ var LIVE = new WeakMap();               /* book page -> { url, faces }. Never sa
 /* ---------- the photo editor ---------- */
 var editor = { img: null, x: 0, y: 0, zoom: 1, turn: 0, done: null };
 function askForPhoto(done) { editor.done = done; $("photoFile").value = ""; $("photoFile").click(); }
-$("photoFile").addEventListener("change", function () {
-  var f = this.files && this.files[0];
-  if (!f) return;
+/* ---------- the camera ---------- */
+var camera = { stream: null, facing: "user" };
+function stopCamera() { if (camera.stream) camera.stream.getTracks().forEach(function (t) { t.stop(); }); camera.stream = null; $("cameraView").srcObject = null; }
+function startCamera() {
+  stopCamera(); $("cameraError").textContent = ""; $("cameraSnap").disabled = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noCamera(); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: camera.facing, width: { ideal: 1280 } }, audio: false }).then(function (s) {
+    if (!$("cameraDialog").open) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+    camera.stream = s; $("cameraView").srcObject = s; $("cameraView").classList.toggle("mirror", camera.facing === "user");
+    return $("cameraView").play().then(function () { $("cameraSnap").disabled = false; });
+  }).catch(noCamera);
+}
+function noCamera() { $("cameraError").textContent = "We can't open the camera. Allow the camera for this page, or tap Cancel and choose a picture."; }
+function takePhoto(done) { editor.done = done; $("cameraDialog").showModal(); startCamera(); }
+$("cameraFlip").addEventListener("click", function () { camera.facing = camera.facing === "user" ? "environment" : "user"; startCamera(); });
+$("cameraCancel").addEventListener("click", function () { $("cameraDialog").close(); });
+$("cameraDialog").addEventListener("close", stopCamera);
+$("cameraSnap").addEventListener("click", function () {
+  var v = $("cameraView"), c = document.createElement("canvas"), ctx = c.getContext("2d");
+  if (!v.videoWidth) return;
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  if (camera.facing === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(v, 0, 0);
+  c.toBlob(function (b) { $("cameraDialog").close(); if (b) openPhoto(b); }, "image/jpeg", 0.92);
+});
+$("photoFile").addEventListener("change", function () { if (this.files && this.files[0]) openPhoto(this.files[0]); });
+function openPhoto(f) {
   var url = URL.createObjectURL(f), img = new Image();
   editor.img = null; $("photoError").textContent = ""; $("photoDialog").classList.add("opening");
   $("photoHelp").textContent = "Opening your picture…";
@@ -39,7 +63,7 @@ $("photoFile").addEventListener("change", function () {
     drawEditor();
   };
   img.src = url;
-});
+}
 /* x and y are parts of the frame, so the editor and the final copy match. */
 function drawCrop(canvas) {
   var ctx = canvas.getContext("2d"), n = canvas.width, p = editor.img;
@@ -150,10 +174,13 @@ function liveFaces(p) { var l = LIVE.get(p); return l ? l.faces : []; }
 function syncCoverPhoto() {
   $("addCoverPhoto").textContent = coverPhoto ? "Choose another" : "Choose a picture";
   $("addCoverPhoto").classList.toggle("secondary", !!coverPhoto);
+  $("takeCoverPhoto").textContent = coverPhoto ? "Take another" : "Take a picture";
   $("coverThumb").hidden = !coverPhoto;
   $("photoNext").disabled = !coverPhoto;
   if (coverPhoto) { var t = $("coverThumb").getContext("2d"); t.clearRect(0, 0, 400, 400); drawFace(t, coverPhoto, "", 0, 200, 200, 184); }
 }
+function keepCover(c) { coverPhoto = c; syncCoverPhoto(); }
+$("takeCoverPhoto").addEventListener("click", function () { takePhoto(keepCover); });
 $("addCoverPhoto").addEventListener("click", function () { askForPhoto(function (c) { coverPhoto = c; syncCoverPhoto(); }); });
 
 /* ---------- the painted family ---------- */

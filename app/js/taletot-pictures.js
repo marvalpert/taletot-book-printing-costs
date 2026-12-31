@@ -11,13 +11,18 @@ function $(id) { return document.getElementById(id); }
    moms, dads, grandma, grandpa and friend are files in assets/family. */
 var STARS = [
   { id: "girl-red", girl: true, name: "Bright red curly hair", moms: ["fam1-3", "fam7-3"], dads: ["fam1-4", "fam7-4"], grandma: "fam1-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
-  { id: "girl-haitian", girl: true, name: "Big black curly puff", moms: ["haitian-a-3", "fam2-3"], dads: ["haitian-a-4", "fam2-4"], grandma: "haitian-a-5", grandpa: "haitian-a-6", friend: "family/haitian-k-4" },
-  { id: "girl-chinese", girl: true, name: "Short black hair, bangs", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-5" },
-  { id: "girl-mexican", girl: true, name: "Long dark brown hair", moms: ["puerto-rican-a-3", "fam5-3"], dads: ["fam5-4", "mexican-a-2"], grandma: "mexican-a-5", grandpa: "mexican-a-6", friend: "family/mexican-k-4" },
+  { id: "girl-long-blond", girl: true, name: "Long wavy blond hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/boy-long-blond-wave" },
+  { id: "girl-straight-blond", girl: true, name: "Blond hair with bangs", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
+  { id: "girl-long-red", girl: true, name: "Long wavy red hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
+  { id: "boy-long-blond", girl: false, name: "Longer straight blond hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/girl-long-blond-wave" },
+  { id: "boy-curly-blond", girl: false, name: "Sandy blond curly hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/girl-polish-wave" },
+  { id: "girl-haitian", girl: true, name: "Big black curly puff", moms: ["haitian-a-3", "fam2-3"], dads: ["haitian-a-4", "fam2-4"], grandma: "haitian-a-5", grandpa: "haitian-a-6", friend: "cast/boy-black-wave" },
+  { id: "girl-chinese", girl: true, name: "Short black hair, bangs", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "cast/boy-chinese-wave" },
+  { id: "girl-mexican", girl: true, name: "Long dark brown hair", moms: ["puerto-rican-a-3", "fam5-3"], dads: ["fam5-4", "mexican-a-2"], grandma: "mexican-a-5", grandpa: "mexican-a-6", friend: "cast/boy-salvadoran-wave" },
   { id: "boy-blond", girl: false, name: "Short, light blond hair", moms: ["fam7-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "fam7-5", grandpa: "fam7-6", friend: "cast/girl-red-wave" },
-  { id: "boy-black", girl: false, name: "Short hair, black locs", moms: ["black-american-a-3", "fam2-3"], dads: ["black-american-a-4", "black-american-a-2"], grandma: "black-american-a-5", grandpa: "black-american-a-6", friend: "family/black-american-k-4" },
-  { id: "boy-indian", girl: false, name: "Short wavy black hair", moms: ["indian-a-3", "fam4-3"], dads: ["indian-a-4", "indian-a-2"], grandma: "indian-a-5", grandpa: "indian-a-6", friend: "family/indian-k-5" },
-  { id: "boy-chinese", girl: false, name: "Short, soft black hair", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "family/chinese-k-4" },
+  { id: "boy-black", girl: false, name: "Short hair, black locs", moms: ["black-american-a-3", "fam2-3"], dads: ["black-american-a-4", "black-american-a-2"], grandma: "black-american-a-5", grandpa: "black-american-a-6", friend: "cast/girl-haitian-wave" },
+  { id: "boy-indian", girl: false, name: "Short wavy black hair", moms: ["indian-a-3", "fam4-3"], dads: ["indian-a-4", "indian-a-2"], grandma: "indian-a-5", grandpa: "indian-a-6", friend: "cast/girl-bangladeshi-wave" },
+  { id: "boy-chinese", girl: false, name: "Short, soft black hair", moms: ["chinese-a-3", "chinese-a-2"], dads: ["chinese-a-4", "fam3-4"], grandma: "chinese-a-5", grandpa: "chinese-a-6", friend: "cast/girl-chinese-wave" },
   { id: "girl-albanian", girl: true, name: "Long wavy brown hair", moms: ["spanish-a-3", "fam1-3"], dads: ["fam7-4", "fam1-4"], grandma: "spanish-a-5", grandpa: "fam7-6", friend: "cast/boy-blond-wave" },
   { id: "girl-native-american", girl: true, name: "Long brown hair, braids", moms: ["filipino-a-3", "spanish-a-3"], dads: ["fam5-4", "fam4-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/boy-native-american-wave" },
   { id: "boy-native-american", girl: false, name: "Wavy dark brown hair", moms: ["filipino-a-3", "spanish-a-3"], dads: ["fam5-4", "fam4-4"], grandma: "filipino-a-5", grandpa: "mexican-a-6", friend: "cast/girl-native-american-wave" },
@@ -63,11 +68,12 @@ var GROUPS = [
   var file = g[0] + (/^fam/.test(g[0]) ? "-" : "-k-");
   return { id: g[0], word: g[1], girl: file + g[2], boy: file + g[3], wide: !!g[4] };
 }).sort(function (a, b) { return a.word < b.word ? -1 : 1; });
-/* Every background a parent can pick. The last part is how the cover says it, when that differs. */
-var LIST_ONLY = { Irish: ["fam1-2", "fam1-1"], Jamaican: ["fam2-1", "fam2-2"], Pakistani: ["fam4-1", "fam4-2"], Colombian: ["fam5-2", "fam5-1"], Lebanese: ["fam6-1", "fam6-2"], German: ["fam7-1", "fam7-2"] };
-var ROOTS = ("African American|Albanian|American Indian / Native American=Native American|Arab|Armenian|Bangladeshi|Brazilian|Cambodian|Chinese|Colombian|Cuban|Dominican|Ecuadorian|Egyptian|"
-  + "Ethiopian|Filipino|French|German|Ghanaian|Greek|Guatemalan|Haitian|Indian|Indonesian|Iranian / Persian=Iranian|Irish|Israeli|Italian|Jamaican|Japanese|Jewish|Kenyan|Korean|Lebanese|Mexican|"
-  + "Moroccan|Nigerian|Pakistani|Palestinian|Peruvian|Polish|Portuguese|Puerto Rican|Romanian|Russian|Salvadoran|Serbian|Somali|South African|Spanish|Syrian|Thai|Turkish|Ukrainian|Vietnamese|Zimbabwean")
+/* Every look a parent can pick, from A to Z: wide ones such as Asian, and single
+   backgrounds. The last part is the short way to say it, when that differs. */
+var LIST_ONLY = { African: ["somali-girl", "kenyan-boy"], Asian: ["chinese-k-4", "indian-k-4"], Latino: ["dominican-girl", "salvadoran-boy"], White: ["polish-girl", "italian-boy"], Irish: ["fam1-2", "fam1-1"], Jamaican: ["fam2-1", "fam2-2"], Pakistani: ["fam4-1", "fam4-2"], Colombian: ["fam5-2", "fam5-1"], Lebanese: ["fam6-1", "fam6-2"], German: ["fam7-1", "fam7-2"] };
+var ROOTS = ("African|African American|Albanian|American Indian / Native American=Native American|Arab|Armenian|Asian|Bangladeshi|Black|Brazilian|Cambodian|Chinese|Colombian|Cuban|Dominican|Ecuadorian|Egyptian|"
+  + "Ethiopian|Filipino|French|German|Ghanaian|Greek|Guatemalan|Haitian|Hispanic / Latino=Latino|Indian|Indonesian|Iranian / Persian=Iranian|Irish|Israeli|Italian|Jamaican|Japanese|Jewish|Kenyan|Korean|Lebanese|Mexican|Middle Eastern|"
+  + "Moroccan|Nigerian|Pakistani|Palestinian|Peruvian|Polish|Portuguese|Puerto Rican|Romanian|Russian|Salvadoran|Serbian|Somali|South African|Spanish|Syrian|Thai|Turkish|Ukrainian|Vietnamese|White|Zimbabwean")
   .split("|").map(function (t) {
     var p = t.split("="), cover = p[1] || p[0], group = GROUPS.filter(function (g) { return g.word === p[0]; })[0] || null, file = cover.toLowerCase().replace(/ /g, "-");
     /* The girl and the boy on the list. A group's children are in the family lists too. */
@@ -78,18 +84,18 @@ function groupOf(id) { return id.replace(/(-[ak])?-\d$/, ""); }
 
 var ROLES = ["mom", "dad", "grandma", "grandpa", "kid"];
 /* The same child, as painted on the cast sheets. Nobody is their own brother or sister. */
-var ON_SHEET = { "girl-red": "fam1-2", "girl-haitian": "haitian-k-5", "girl-chinese": "chinese-k-4", "girl-mexican": "mexican-k-5", "boy-blond": "fam7-2", "boy-black": "black-american-k-5", "boy-indian": "indian-k-4", "boy-chinese": "chinese-k-5", "girl-albanian": "albanian-girl", "girl-native-american": "native-american-girl", "boy-native-american": "native-american-boy", "girl-arab": "arab-girl", "boy-arab": "arab-boy", "girl-dominican": "dominican-girl", "boy-dominican": "dominican-boy", "boy-salvadoran": "salvadoran-boy", "girl-thai": "thai-girl", "boy-indonesian": "indonesian-boy", "girl-bangladeshi": "bangladeshi-girl", "boy-italian": "italian-boy", "girl-polish": "polish-girl", "girl-somali": "somali-girl", "boy-kenyan": "kenyan-boy" };
+var ON_SHEET = { "girl-red": "fam1-2", "girl-haitian": "haitian-k-5", "girl-chinese": "chinese-k-4", "girl-mexican": "mexican-k-5", "boy-blond": "fam7-2", "boy-black": "black-american-k-5", "boy-indian": "indian-k-4", "boy-chinese": "chinese-k-5", "girl-albanian": "albanian-girl", "girl-native-american": "native-american-girl", "boy-native-american": "native-american-boy", "girl-arab": "arab-girl", "boy-arab": "arab-boy", "girl-dominican": "dominican-girl", "boy-dominican": "dominican-boy", "boy-salvadoran": "salvadoran-boy", "girl-thai": "thai-girl", "boy-indonesian": "indonesian-boy", "girl-bangladeshi": "bangladeshi-girl", "boy-italian": "italian-boy", "girl-polish": "polish-girl", "girl-somali": "somali-girl", "boy-kenyan": "kenyan-boy", "girl-long-blond": "girl-long-blond", "girl-straight-blond": "girl-straight-blond", "girl-long-red": "girl-long-red", "boy-long-blond": "boy-long-blond", "boy-curly-blond": "boy-curly-blond" };
 /* Backgrounds that share story children. A parent sees the children from their group
    first, and always chooses. Families vary, so Israeli and Jewish are in two groups. */
 var LOOKS = [
-  { stars: "girl-haitian boy-black girl-somali boy-kenyan", words: "African American|Ethiopian|Ghanaian|Haitian|Jamaican|Kenyan|Nigerian|Somali|South African|Zimbabwean" },
-  { stars: "girl-mexican girl-dominican boy-dominican boy-salvadoran", words: "Brazilian|Colombian|Cuban|Dominican|Ecuadorian|Guatemalan|Mexican|Peruvian|Puerto Rican|Salvadoran" },
-  { stars: "girl-chinese boy-chinese", words: "Chinese|Japanese|Korean" },
-  { stars: "boy-indian girl-bangladeshi", words: "Bangladeshi|Indian|Pakistani" },
-  { stars: "girl-thai boy-indonesian", words: "Cambodian|Filipino|Indonesian|Thai|Vietnamese" },
-  { stars: "girl-arab boy-arab", words: "Arab|Armenian|Egyptian|Iranian / Persian|Israeli|Jewish|Lebanese|Moroccan|Palestinian|Syrian|Turkish" },
-  { stars: "girl-albanian boy-italian", words: "Albanian|Greek|Israeli|Italian|Jewish|Portuguese|Romanian|Serbian|Spanish" },
-  { stars: "girl-red boy-blond girl-polish", words: "French|German|Irish|Polish|Russian|Ukrainian" },
+  { stars: "girl-haitian boy-black girl-somali boy-kenyan", words: "African|African American|Black|Ethiopian|Ghanaian|Haitian|Jamaican|Kenyan|Nigerian|Somali|South African|Zimbabwean" },
+  { stars: "girl-mexican girl-dominican boy-dominican boy-salvadoran", words: "Brazilian|Colombian|Cuban|Dominican|Ecuadorian|Guatemalan|Hispanic / Latino|Mexican|Peruvian|Puerto Rican|Salvadoran" },
+  { stars: "girl-chinese boy-chinese", words: "Asian|Chinese|Japanese|Korean" },
+  { stars: "boy-indian girl-bangladeshi", words: "Asian|Bangladeshi|Indian|Pakistani" },
+  { stars: "girl-thai boy-indonesian", words: "Asian|Cambodian|Filipino|Indonesian|Thai|Vietnamese" },
+  { stars: "girl-arab boy-arab", words: "Arab|Armenian|Egyptian|Iranian / Persian|Israeli|Jewish|Lebanese|Middle Eastern|Moroccan|Palestinian|Syrian|Turkish" },
+  { stars: "girl-albanian boy-italian boy-curly-blond", words: "Albanian|Greek|Israeli|Italian|Jewish|Portuguese|Romanian|Serbian|Spanish|White" },
+  { stars: "girl-red boy-blond girl-polish girl-long-blond girl-straight-blond girl-long-red boy-long-blond boy-curly-blond", words: "French|German|Irish|Polish|Russian|Ukrainian|White" },
   { stars: "girl-native-american boy-native-american", words: "American Indian / Native American" }
 ].map(function (l) { return { stars: l.stars.split(" "), words: l.words.split("|") }; });
 function starFits(root, id) { return LOOKS.some(function (l) { return l.words.indexOf(root.word) >= 0 && l.stars.indexOf(id) >= 0; }); }
@@ -175,6 +181,26 @@ Object.keys(SCENES).forEach(function (k) {
   twin.twin = true;
   SCENES[k + "-2"] = twin;
 });
+/* A story page names its own scene: "place.pose.who.things", such as "-living.sad.parents.blocks+ball".
+   place   a picture in assets/places; "-" in front mirrors it.
+   pose    what the child in the book is doing.
+   who     parents (everyone who brings the child up), parent or parent2 (one of them, in turn), both (the whole
+           family), one (a parent, or the grandparent who forgets), friend, friend:sad (a friend in that pose), teacher.
+   things  up to two, joined with "+". */
+var THING_SIZES = { train: 120, basket: 230, ball: 105, teddy: 205, cart: 330, puzzle: 170, shoes: 125, backpack: 185, blocks: 190, baby: 290, tablet: 260 };
+function sceneOf(name) {
+  if (SCENES[name] || !/^-?[a-z]+\.[a-z]+\./.test(name || "")) return SCENES[name];
+  var p = name.split("."), who = (p[2] || "").split(":"), things = p[3] ? p[3].split("+") : [], flip = p[0][0] === "-";
+  var s = { place: p[0], pose: p[1], spec: true }, spots;
+  if (/^(parents|both)$/.test(who[0])) { s.x = 768; spots = [1200, 330]; }
+  else if (who[0]) { s.x = 640; spots = p[1] === "eat" || /^(build|read|eat)$/.test(who[1]) ? [330, 1230] : [370, 1190]; }
+  else { s.x = things.length === 1 ? 690 : things.length ? 750 : 768; spots = [things.length > 1 ? 1030 : 975, 460]; }
+  if (who[0]) s.beside = who[0];
+  if (who[1]) s.friendPose = who[1];
+  s.things = things.map(function (t, i) { return [t, flip ? ART_W - spots[i] : spots[i], t === "baby" ? 965 : 945, THING_SIZES[t]]; });
+  if (flip) s.x = ART_W - s.x;
+  return (SCENES[name] = s);
+}
 var COVER_FOR = {
   "habits-bedtime": "cover-bedroom", "habits-food": "cover-kitchen", "screen-time": "cover-living", "manners-tidy": "cover-living",
   "control-store-toy": "cover-shop", "school-try": "cover-porch", "memory-loss": "cover-elder", "new-baby": "cover-living",
@@ -208,30 +234,38 @@ function rawImg(path) {
   return fileCache[path];
 }
 function grownUps(a, scene) {
-  var k = kidById(a.kid);
+  var k = kidById(a.kid), home = /^parent/.test(scene.beside), second = scene.spec ? scene.beside === "parent2" : /^(feelings|bath|read-chair|highfive|food-taste)/.test(a.scene);
   if (!scene.beside) return [];
   if (scene.beside === "dentist") return [{ file: "family/" + (/count/.test(a.scene) ? "dentist-man" : "dentist-woman") }];
   var picked = isAnimal(a.kid) ? null : readFamily(a.family);
-  if (scene.beside === "friend") return [{ file: friendOf(k, picked) }];
-  if (isAnimal(a.kid)) return (scene.beside === "both" && !/single|grandparent/.test(a.family) ? ["calm", "wave"] : ["calm"]).map(function (p) { return { file: "cast/" + a.kid + "-" + p, scale: 1.38 }; });
-  if (picked) return pickedGrownUps(a, scene, k, picked);
-  if (a.extra === "e") return [{ file: "family/" + k.grandma }];
-  if (a.extra === "E") return [{ file: "family/" + k.grandpa }];
+  if (scene.beside === "friend") return [{ file: friendOf(k, picked, scene.friendPose) }];
+  if (scene.beside === "teacher") return [isAnimal(a.kid) ? { file: friendOf(k, null), scale: 1.38 } : { file: teacherOf(k, picked) }];
+  if (isAnimal(a.kid)) return (/^(both|parents)$/.test(scene.beside) && !/single|grandparent/.test(a.family) ? ["calm", "wave"] : ["calm"]).map(function (p) { return { file: "cast/" + a.kid + "-" + p, scale: 1.38 }; });
+  if (picked) return pickedGrownUps(a, scene, k, picked, home, second);
+  if (a.extra === "e" && !home) return [{ file: "family/" + k.grandma }];
+  if (a.extra === "E" && !home) return [{ file: "family/" + k.grandpa }];
   var all = { "mom-dad": [k.moms[0], k.dads[0]], "single-mom": [k.moms[0]], "single-dad": [k.dads[0]], "two-moms": k.moms, "two-dads": k.dads, "grandparent": [k.grandma] }[a.family] || [k.moms[0], k.dads[0]];
   /* When one grown-up is shown, scenes take turns so both parents are in the book. */
-  if (scene.beside === "one" && all.length > 1) all = [all[/^(feelings|bath|read-chair|highfive|food-taste)/.test(a.scene) ? 1 : 0]];
+  if (/^(one|parent2?)$/.test(scene.beside) && all.length > 1) all = [all[second ? 1 : 0]];
   return all.map(function (f) { return { file: "family/" + f }; });
 }
 /* A friend is never someone who is already in the family. */
-function friendOf(k, picked) {
+function friendOf(k, picked, pose) {
   var family = picked ? picked.kid.concat(ON_SHEET[k.id]) : [];
-  return [k.friend, "cast/boy-blond-wave", "cast/girl-red-wave", "cast/girl-haitian-wave", "cast/boy-indian-wave", "cast/girl-chinese-wave"].filter(function (f) {
+  var friend = [k.friend, "cast/boy-blond-wave", "cast/girl-red-wave", "cast/girl-haitian-wave", "cast/boy-indian-wave", "cast/girl-chinese-wave"].filter(function (f) {
     var id = f.slice(0, 5) === "cast/" ? ON_SHEET[f.slice(5, -5)] : f.slice(7);
-    return !id || family.indexOf(id) < 0;
-  })[0];
+    return !id || (family.indexOf(id) < 0 && id !== ON_SHEET[k.id]);
+  }).filter(function (f) { return !pose || f.slice(0, 5) === "cast/"; })[0];
+  return pose ? friend.replace(/wave$/, pose) : friend;
 }
+/* The teacher is a grown-up who isn't in this child's family. */
+function teacherOf(k, picked) {
+  var family = picked ? picked.mom.concat(picked.dad, picked.grandma, picked.grandpa) : k.moms.concat(k.dads);
+  return "family/" + TEACHERS.filter(function (id) { return family.indexOf(id) < 0; })[0];
+}
+var TEACHERS = ["korean-a-3", "black-american-a-3", "spanish-a-3", "fam1-3"];
 /* Only the people the parent picked are ever shown. */
-function pickedGrownUps(a, scene, k, f) {
+function pickedGrownUps(a, scene, k, f, home, second) {
   var file = function (id) { return { file: "family/" + id }; };
   var grandma = f.grandma[0] || (a.extra === "e" ? k.grandma : ""), grandpa = f.grandpa[0] || (a.extra === "E" ? k.grandpa : "");
   if (scene.beside === "both") {
@@ -240,14 +274,14 @@ function pickedGrownUps(a, scene, k, f) {
     if (grandpa) all.push(grandpa);
     return all.map(file).concat(f.kid.map(function (id) { return { file: "family/" + id, front: true }; }));
   }
-  if (a.extra === "e") return [file(grandma)];
-  if (a.extra === "E") return [file(grandpa)];
+  if (a.extra === "e" && !home) return [file(grandma)];
+  if (a.extra === "E" && !home) return [file(grandpa)];
   var parents = f.mom.concat(f.dad);
-  if (!parents.length) parents = f.grandma.concat(f.grandpa);
+  if (!parents.length) parents = a.extra === "e" ? f.grandpa.concat(f.grandma) : f.grandma.concat(f.grandpa);
+  if (scene.beside === "parents") return parents.map(file);
   if (!parents.length) return [];
   /* When one grown-up is shown, scenes take turns so everyone gets a page. */
-  var turn = /^(feelings|bath|read-chair|highfive|food-taste)/.test(a.scene) ? 1 : 0;
-  return [file(parents[turn % parents.length])];
+  return [file(parents[(second ? 1 : 0) % parents.length])];
 }
 /* Where a group stands: grown-ups in a row at the back, children in front. */
 function groupPlaces(grown, kids) {
@@ -289,43 +323,131 @@ function paintSeated(ctx, img, bg, flip, kid) {
   ctx.beginPath(); CHAIR.arm.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.closePath(); ctx.clip();
   ctx.drawImage(bg, 0, 0, ART_W, ART_H); ctx.restore();
 }
+/* ================= PEOPLE TOGETHER =================
+   Real scenes of one child with their own grown-ups: hugging, kneeling down, looking at each other.
+   They are used when the people in the book are the people in the picture. Anyone else gets the
+   separate figures. scene: [picture in assets/together, height, who is in it] */
+var TOGETHER = {
+  "cover-elder": ["cover", 740, "grandma"], "park.wave.one": ["walk", 760, "grandma"], "living.build.one.train": ["blocks", 660, "grandma"],
+  "-living.wave.one.shoes+backpack": ["puzzled", 760, "grandma"], "porch.wave.one": ["wrongname", 750, "grandma"], "-porch.wave.one": ["hello", 640, "grandma"],
+  "-living.build.one.basket": ["hum", 700, "grandma"], "kitchen.eat.one": ["table", 740, "grandma"], "-park.jump.one": ["foreheads", 710, "grandma"],
+  "bedroom.sleep.one": ["bed", 760, "grandma"], "read-chair": ["reading", 670, "grandma"], "listening": ["lap", 690, "grandma"],
+  "living.read.one": ["cuddle", 660, "mom dad"], "living.sad.parents": ["sad", 640, "mom dad"], "-living.sad.parents": ["sad", 640, "mom dad"],
+  "-living.calm.parents": ["kind", 750, "mom dad"], "living.wave.both": ["cuddle", 660, "mom dad"], "-living.wave.both": ["cuddle", 660, "mom dad"],
+  "park.calm..": ["breathe", 640, "mom"], "living.calm.parent": ["breathe", 640, "mom"], "bedroom.sad.parent.teddy": ["hug", 700, "mom"]
+};
+/* The children who have these pictures, each with their own first Mom, Dad and Grandma. */
+var TOGETHER_KIDS = {
+  "boy-blond": "cover walk blocks puzzled wrongname hello hum table foreheads bed reading lap cuddle sad kind breathe hug",
+  "girl-red": "cover walk blocks puzzled wrongname hello hum table foreheads bed cuddle sad kind breathe hug"
+};
+function togetherFor(a, scene) {
+  var t = TOGETHER[a.scene];
+  if (!t || (TOGETHER_KIDS[a.kid] || "").split(" ").indexOf(t[0]) < 0) return null;
+  var k = kidById(a.kid), own = { mom: k.moms[0], dad: k.dads[0], grandma: k.grandma };
+  var who = t[2].split(" ").map(function (w) { return own[w]; }), picked = readFamily(a.family), parents, all;
+  if (picked) {
+    parents = picked.mom.concat(picked.dad); all = parents.concat(picked.grandma, picked.grandpa);
+    if (/both/.test(a.scene) && (picked.kid.length || picked.grandma.length || picked.grandpa.length)) return null;
+  } else {
+    parents = { "mom-dad": [k.moms[0], k.dads[0]], "single-mom": [k.moms[0]], "single-dad": [k.dads[0]], "two-moms": k.moms, "two-dads": k.dads }[a.family] || [];
+    all = parents.concat(a.extra === "e" || a.family === "grandparent" ? [k.grandma] : []);
+  }
+  if (!who.every(function (w) { return all.indexOf(w) >= 0; })) return null;
+  /* A picture of the parents must show all of them. */
+  if (who.length > 1 && parents.length !== who.length) return null;
+  return { file: "together/" + a.kid + "-" + t[0], height: t[1] };
+}
+/* The painted people were cut from white or cream paper, which left a pale rim.
+   The rim takes the color of the paint just inside it. */
+var cleaned = {};
+function cleanFigure(path) {
+  if (!cleaned[path]) cleaned[path] = rawImg(path).then(function (img) {
+    var c = document.createElement("canvas"), w = c.width = img.naturalWidth, h = c.height = img.naturalHeight, ctx = c.getContext("2d"), d;
+    ctx.drawImage(img, 0, 0);
+    try { d = ctx.getImageData(0, 0, w, h); } catch (e) { return img; }
+    var p = d.data, src = new Uint8ClampedArray(p), depth = new Uint8Array(w * h), x, y, i, n;
+    for (i = 0; i < w * h; i++) depth[i] = p[i * 4 + 3] > 200 ? 9 : 0;
+    /* How many steps each pixel is from the outside, up to 3. */
+    for (n = 1; n <= 3; n++) for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+      i = y * w + x;
+      if (depth[i] === 9 && ((x > 0 && depth[i - 1] === n - 1) || (x < w - 1 && depth[i + 1] === n - 1) || (y > 0 && depth[i - w] === n - 1) || (y < h - 1 && depth[i + w] === n - 1))) depth[i] = n;
+    }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+      i = y * w + x;
+      if (depth[i] > 2 || !src[i * 4 + 3]) continue;
+      var r = 0, g = 0, b = 0, total = 0;
+      for (var yy = Math.max(0, y - 4); yy <= Math.min(h - 1, y + 4); yy++) for (var xx = Math.max(0, x - 4); xx <= Math.min(w - 1, x + 4); xx++) {
+        var j = yy * w + xx;
+        if (depth[j] < 3) continue;
+        var k = 1 / (1 + (xx - x) * (xx - x) + (yy - y) * (yy - y));
+        r += src[j * 4] * k; g += src[j * 4 + 1] * k; b += src[j * 4 + 2] * k; total += k;
+      }
+      if (!total) { if (src[i * 4] + src[i * 4 + 1] + src[i * 4 + 2] > 540) p[i * 4 + 3] = 0; continue; }
+      if (src[i * 4] + src[i * 4 + 1] + src[i * 4 + 2] > (r + g + b) / total + 24) { p[i * 4] = r / total; p[i * 4 + 1] = g / total; p[i * 4 + 2] = b / total; }
+      if (depth[i] === 1) p[i * 4 + 3] = src[i * 4 + 3] * 0.6;
+    }
+    ctx.putImageData(d, 0, 0);
+    return c;
+  }).catch(function (e) { delete cleaned[path]; throw e; });
+  return cleaned[path];
+}
+/* People stand in the same light as the room: moonlight in a bedroom, warm light
+   elsewhere, and a little darker near the floor. */
+function inRoomLight(img, night) {
+  var c = document.createElement("canvas"), ctx = c.getContext("2d"), w = c.width = img.width, h = c.height = img.height;
+  ctx.drawImage(img, 0, 0);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = night ? "rgb(206,184,172)" : "rgb(255,246,232)"; ctx.fillRect(0, 0, w, h);
+  var g = ctx.createLinearGradient(0, h * 0.45, 0, h);
+  g.addColorStop(0, "rgba(45,28,20,0)"); g.addColorStop(1, "rgba(45,28,20,0.22)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(img, 0, 0);
+  return c;
+}
 function paintArt(path, width) {
-  var a = readArt(path), scene = SCENES[a.scene] || SCENES["rainbow-wave"], animal = isAnimal(a.kid);
+  var a = readArt(path), scene = sceneOf(a.scene) || SCENES["rainbow-wave"], animal = isAnimal(a.kid);
   var flip = scene.place[0] === "-", x = scene.x || 768, pose = scene.pose, things = (scene.things || []).slice(), littleOne = null;
   if (animal) pose = { sleep: "calm", pajamas: "wave" }[pose] || pose;
-  if (a.extra === "n" && (scene.beside === "both" || /^(teddy|baby-song|listening)/.test(a.scene))) {
+  /* The animals' baby is a small one of their own kind. */
+  if (animal && scene.spec) things = things.filter(function (t) { if (t[0] === "baby") littleOne = { file: "cast/" + a.kid + "-calm", x: t[1], floor: 965, scale: 0.5 }; return t[0] !== "baby"; });
+  if (!scene.spec && a.extra === "n" && (scene.beside === "both" || /^(teddy|baby-song|listening)/.test(a.scene))) {
     var babyX = /^teddy/.test(a.scene) ? 480 : /^baby-song/.test(a.scene) ? 925 : /^listening/.test(a.scene) ? 370 : 1120;
     if (animal) littleOne = { file: "cast/" + a.kid + "-calm", x: babyX, floor: 965, scale: 0.5 }; else things.push(["baby", babyX, 965, 290]);
   }
-  if (a.extra === "s" && /^(feelings|listening|cover-living)(-2)?$/.test(a.scene)) things.push(["tablet", 430, 950, 260]);
+  if (!scene.spec && a.extra === "s" && /^(feelings|listening|cover-living)(-2)?$/.test(a.scene)) things.push(["tablet", 430, 950, 260]);
   var cast = grownUps(a, scene), floor = 940, figures = [];
   var side = x > 768 ? -1 : 1, group = null;
-  if (scene.beside === "both" && !animal) {
+  if (/^(both|parents)$/.test(scene.beside) && !animal) {
     var little = cast.filter(function (g) { return g.front; }).length;
     group = groupPlaces(cast.length - little, little);
     if (little) x = group.front[group.me];
     var spots = group.front.filter(function (_, i) { return i !== group.me; });
-    things.forEach(function (t) { if (t[0] === "baby") t[1] = Math.min(1410, Math.max(1120, group.front[little] + 235)); });
+    things.forEach(function (t) { if (t[0] === "baby" && (!scene.spec || little)) t[1] = Math.min(1410, Math.max(1120, group.front[little] + 235)); });
     cast.forEach(function (g) { g.at = g.front ? spots.shift() : group.back.shift(); });
   }
   cast.forEach(function (g, i) {
-    var gx = g.at !== undefined ? g.at : scene.beside === "both" ? (cast.length === 1 ? 960 : [545, 1000][i]) : x + side * (scene.seated ? 400 : pose === "eat" ? 330 : pose === "sleep" ? 350 : 275);
+    var gx = g.at !== undefined ? g.at : /^(both|parents)$/.test(scene.beside) ? (cast.length === 1 ? 960 : [545, 1000][i]) : x + side * (scene.seated ? 400 : pose === "eat" ? 330 : pose === "sleep" ? 350 : /^(build|read|eat|sad)$/.test(scene.friendPose) ? 340 : 275);
     /* Grown-ups stand a step behind the child. A friend stands level. */
     figures.push({ file: g.file, x: gx, floor: scene.beside === "friend" ? floor : g.front ? floor - 6 : floor - 28, scale: g.scale || 1, back: scene.beside !== "friend" && !g.front });
   });
   figures.push({ file: "cast/" + a.kid + "-" + pose, x: x, floor: pose === "jump" ? floor - 75 : floor + (pose === "sleep" ? 15 : 0), scale: scene.close ? 2.1 : scene.big ? 1.45 : pose === "sleep" ? 0.82 : 1, jump: pose === "jump", kid: true, seated: scene.seated });
   things.forEach(function (t) { figures.push({ file: "things/" + t[0], x: t[1], floor: t[2], height: t[3] }); });
   if (littleOne) figures.push(littleOne);
+  var near2 = togetherFor(a, scene);
+  if (near2) {
+    figures = [{ file: near2.file, x: 768, floor: 960, height: near2.height, together: true }];
+  }
   figures.sort(function (p, q) { return (p.back ? 0 : 1) - (q.back ? 0 : 1) || (p.jump ? floor : p.floor) - (q.jump ? floor : q.floor); });
-  return Promise.all([rawImg("assets/places/" + scene.place.replace("-", "") + ".jpg")].concat(figures.map(function (f) { return rawImg("assets/" + f.file + ".webp"); }))).then(function (imgs) {
+  return Promise.all([rawImg("assets/places/" + scene.place.replace("-", "") + ".jpg")].concat(figures.map(function (f) { return cleanFigure("assets/" + f.file + ".webp"); }))).then(function (imgs) {
     var c = document.createElement("canvas"), ctx = c.getContext("2d"), s = width / ART_W;
     c.width = width; c.height = Math.round(ART_H * s);
     ctx.scale(s, s); ctx.imageSmoothingQuality = "high";
     /* The camera steps closer when fewer people are in the picture. */
-    var near = scene.seated ? (scene.beside ? 1.2 : 1.46) : scene.close ? 1 : scene.beside ? 1.08 : pose === "sleep" ? 1.17 : scene.big ? 1.1 : scene.twin ? 1.6 : 1.32;
+    var near = near2 ? 1.2 : scene.seated ? (scene.beside ? 1.2 : 1.46) : scene.close ? 1 : scene.beside ? 1.08 : pose === "sleep" ? 1.17 : scene.big ? 1.1 : scene.twin ? 1.6 : 1.32;
     var lefts = figures.map(function (f, i) { return f.x - imgs[i + 1].width * (f.height ? f.height / imgs[i + 1].height : f.scale) / 2; }), rights = figures.map(function (f, i) { return 2 * f.x - lefts[i]; });
     var middle = (Math.min.apply(null, lefts) + Math.max.apply(null, rights)) / 2;
-    var half = ART_W / near / 2, cx = Math.max(half, Math.min(ART_W - half, middle)), bottom = scene.seated && !scene.beside ? 925 : scene.beside ? 990 : near > 1 ? 1012 : ART_H;
+    var half = ART_W / near / 2, cx = Math.max(half, Math.min(ART_W - half, middle)), bottom = near2 ? 1000 : scene.seated && !scene.beside ? 925 : scene.beside ? 990 : near > 1 ? 1012 : ART_H;
     ctx.scale(near, near); ctx.translate(half - cx, ART_H / near - bottom);
     var bg = imgs[0], zoom = scene.close || scene.big ? 1.15 : 1;
     ctx.save();
@@ -338,14 +460,12 @@ function paintArt(path, width) {
       var foot = f.kid && scene.close ? 1330 : f.kid && scene.big ? f.floor + 40 : f.floor;
       if (f.seated) { paintSeated(ctx, img, bg, flip, a.kid); return; }
       /* A soft shadow on the floor, so nobody floats. */
-      var sw = Math.min(w * 0.62, 330), sy = (f.jump ? floor + 10 : foot - 6);
+      var sw = f.together ? w * 0.56 : Math.min(w * 0.62, 330), sy = (f.jump ? floor + 10 : foot - 6);
       ctx.save(); ctx.translate(f.x + 12, sy); ctx.scale(1, 0.16);
       var g = ctx.createRadialGradient(0, 0, 0, 0, 0, sw);
       g.addColorStop(0, "rgba(38,28,30," + (f.jump ? 0.28 : 0.5) + ")"); g.addColorStop(0.55, "rgba(38,28,30,0.22)"); g.addColorStop(1, "rgba(38,28,30,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, sw, 0, 7); ctx.fill(); ctx.restore();
-      if (night) ctx.filter = "brightness(0.86) saturate(0.92)";
-      ctx.drawImage(img, f.x - w / 2, foot - h, w, h);
-      ctx.filter = "none";
+      ctx.drawImage(inRoomLight(img, night), f.x - w / 2, foot - h, w, h);
     });
     return c;
   });
@@ -353,9 +473,9 @@ function paintArt(path, width) {
 /* Which part of a picture to keep when a page trims it, from 0 (left, top) to 1 (right, bottom).
    Only for scenes where trimming evenly would cut into somebody. */
 function artFocus(path) {
-  var a = readArt(path), s = SCENES[a.scene] || {};
+  var a = readArt(path), s = sceneOf(a.scene) || {};
   if (s.seated) return { x: s.place[0] === "-" ? 1 : 0, y: 0.08 };
-  return s.beside ? { x: 0.5, y: 0.72 } : null;
+  return s.beside || togetherFor(a, s) ? { x: 0.5, y: 0.72 } : null;
 }
 /* A finished picture, ready to show or print. Each one is painted once. */
 function keptPicture(url) {
@@ -413,26 +533,26 @@ function showPictures(root) {
    Each list names, for every beat of the story in order, the picture that shows
    that beat's moment. */
 var TOPIC_IMGS = {
-  "manners-tidy":      ["play-blocks","blocks-table","parents-hug","tidy-bin","blocks-table","tidy-bin","dance-clean","blocks-table","dance-clean","highfive","proud-star","tidy-bin","proud-star","read-chair","bed-moon"],
-  "manners-please":    ["apple","parents-hug","parents-hug","proud-star","ball","swing","friends","calm-breath","highfive","friends","rainbow-wave","plate-veg","teddy","parents-hug","bed-moon"],
-  "manners-listen":    ["listening","listening","tie-shoes","swing","read-chair","school-desk","puzzle","calm-breath","highfive","dance-clean","friends","calm-breath","proud-star","parents-hug","bed-moon"],
-  "manners-share":     ["play-blocks","friends","blocks-table","ball","calm-breath","friends","highfive","teddy","play-blocks","puzzle","proud-star","dance-clean","parents-hug","rainbow-wave","bed-moon"],
-  "control-store-toy": ["store-cart","store-toy","store-toy","listening","parents-hug","feelings","dance-clean","calm-breath","store-toy","store-cart","proud-star","store-cart","highfive","play-blocks","rainbow-wave"],
-  "control-tantrums":  ["play-blocks","tower-fall","feelings","feelings-pout","parents-hug","dance-clean","calm-breath","friends","parents-hug","blocks-table","proud-star","teddy","highfive","rainbow-wave","bed-moon"],
-  "control-calm":      ["puzzle","calm-breath","blocks-table","teddy","parents-hug","swing","rainbow-wave","friends","school-desk","highfive","puzzle","teddy","proud-star","parents-hug","bed-moon"],
-  "habits-food":       ["plate-veg","food-unsure","feelings-pout","parents-hug","food-taste","plate-veg","apple","highfive","proud-star","store-cart","plate-veg","food-unsure","door-wave","parents-hug","bed-moon"],
-  "habits-bedtime":    ["rainbow-wave","parents-hug","bath","pajamas","brush-teeth","brush-teeth","teeth-done","read-chair","teddy","bed-moon","pajamas","tucked-in","sleep-tight","sleep-tight","bed-moon"],
-  "school-focus":      ["door-wave","school-desk","calm-breath","proud-star","school-desk","puzzle","read-chair","tie-shoes","highfive","parents-hug","ball","friends","school-desk","door-wave","bed-moon"],
-  "school-try":        ["tie-shoes","tie-shoes","feelings-pout","parents-hug","tie-shoes","proud-star","puzzle","blocks-table","proud-star","door-wave","tidy-bin","highfive","dance-clean","calm-breath","bed-moon"],
-  "new-baby":          ["rainbow-wave","parents-hug","listening","play-blocks","feelings-pout","read-chair","parents-hug!","teddy","calm-breath","puzzle","blocks-table","baby-song","highfive","proud-star","bed-moon"],
-  "screen-time":       ["teddy","listening","dance-clean","door-wave","feelings","listening!","parents-hug","calm-breath","proud-star","puzzle","blocks-table","rainbow-wave","highfive","swing","bed-moon"],
-  "memory-loss":       ["parents-hug","play-blocks","listening","door-wave","feelings-pout","read-chair","listening!","teddy","calm-breath","rainbow-wave","blocks-table","proud-star","parents-hug!","highfive","bed-moon"],
-  "dentist":           ["rainbow-wave","brush-teeth","feelings-pout","listening","read-chair","teeth-done","teddy","door-wave","dentist-hello","dentist-room","dentist-breath","dentist-count","dentist-done","parents-hug","bed-moon"],
-  "first-day":         ["rainbow-wave","door-wave","feelings-pout","listening","parents-hug","teddy","school-desk","puzzle","friends","blocks-table","calm-breath","school-desk","highfive","dance-clean","bed-moon"],
-  "saying-sorry":      ["blocks-table","play-blocks","tower-fall","feelings-pout","feelings","calm-breath","listening","friends","tidy-bin","play-blocks","blocks-table","friends","proud-star","parents-hug","bed-moon"],
-  "social-friend":     ["bubbles","door-wave","friends","ball","listening","rainbow-wave","ball","school-desk","read-chair","calm-breath","puzzle","proud-star","parents-hug","door-wave","bed-moon"]
+  "manners-tidy":     ["living.build..train+ball","-living.wave..blocks+ball","living.wave.parents.basket","-living.wave..basket+teddy","living.build..basket","living.wave..basket+ball","living.jump..basket","-living.wave..basket+train","living.jump..","-living.jump.both","-living.wave.parent2","living.wave..basket","-living.jump..basket","-living.read.parent","sleep-tight"],
+  "manners-please":   ["kitchen.wave.parent","-kitchen.wave.parent2","kitchen.wave.parents","-kitchen.jump.parent","park.wave.friend.ball","-park.jump.friend","-porch.wave.friend.ball","porch.calm..ball","living.wave.parents","porch.wave.friend","park.jump..","kitchen.eat.parents","bedroom.wave..teddy","-living.jump.both","bed-moon"],
+  "manners-listen":   ["living.build.parents.shoes","-living.wave.parent.shoes","porch.wave.parent2","park.wave.parent","living.read.parents","classroom.read.teacher","living.wave..puzzle","-living.calm..puzzle","living.jump.parents","-living.build..train+ball","park.wave.friend.ball","-park.calm..","porch.jump..","-living.wave.both","bed-moon"],
+  "manners-share":    ["living.build..train","-living.build.friend","living.build.friend:build","park.jump.friend.ball","-park.calm.friend.ball","park.wave.friend.ball","park.jump.parents","living.build..teddy+train","-living.build.friend:build.train","classroom.wave.friend.puzzle","-porch.wave.friend","porch.jump.friend","living.jump.both","-park.jump..","bed-moon"],
+  "control-store-toy":["shop.wave.parents.cart","shop.wave..teddy+ball","-shop.jump..teddy","shop.wave.parent.teddy","-shop.sad.parents","shop.upset..teddy","-shop.sad..teddy","shop.calm.parent","-shop.wave.parent2.teddy","shop.wave.parents","-shop.wave..teddy","shop.jump..cart","-shop.jump.parents","living.build..train+ball","park.wave.."],
+  "control-tantrums": ["living.build..","living.upset..blocks","-living.upset..blocks","living.sad..blocks","-living.sad.parents","living.upset..teddy","living.calm.parent","-living.wave.parent2.blocks","living.wave.both","-living.build..basket","living.calm..basket","bedroom.wave..teddy","-living.jump.parents","park.jump..","bed-moon"],
+  "control-calm":     ["living.upset..puzzle","living.calm..puzzle","living.jump..puzzle","-living.read..puzzle","-living.wave.parents","park.calm.friend","park.jump..","-porch.wave.friend","classroom.wave.friend","living.jump.parents","-classroom.wave..puzzle","bedroom.calm..teddy","-park.calm..","living.wave.both","bed-moon"],
+  "habits-food":      ["kitchen.wave.parents","-kitchen.eat..","kitchen.upset.parent","-kitchen.upset.parents","kitchen.eat.parent","-kitchen.eat.parent2","kitchen.eat..","kitchen.jump.parents","porch.jump..","-kitchen.eat.parents","shop.wave..cart","-kitchen.wave.parent","-kitchen.jump..","-kitchen.wave.both","bed-moon"],
+  "habits-bedtime":   ["park.wave..ball","living.wave.parents","bathroom.brush..","-bathroom.brush.parent2","-bathroom.jump..","bathroom.pajamas.parent","-bedroom.pajamas..","living.pajamas.parents","bedroom.sleep..teddy","-bedroom.sleep..","bedroom.pajamas.parent","bedroom.sleep.parents","bed-moon","-bedroom.sleep..teddy","-bedroom.sleep.parent2"],
+  "school-focus":     ["classroom.wave..backpack","classroom.read.teacher","-classroom.wave..","-classroom.read.friend:read","classroom.jump..","living.read..","-living.read.parents","living.upset..","-living.jump..","living.wave.parents","park.jump.friend.ball","classroom.wave.friend","-classroom.calm..","-living.wave..backpack","bed-moon"],
+  "school-try":       ["living.upset..shoes+puzzle","porch.upset..shoes","-porch.sad..shoes","porch.wave.parents.shoes","-porch.calm.parent.shoes","porch.jump..shoes","classroom.wave..puzzle","-classroom.calm..puzzle","classroom.jump..puzzle","-living.wave..backpack","living.wave.parent.backpack","living.jump.parents","-porch.wave..shoes","-park.calm..","bed-moon"],
+  "social-friend":    ["-park.wave.friend:jump.ball","park.wave..","-porch.wave.friend","park.jump.friend:jump.ball","park.wave.friend","-park.wave.friend:sad","park.jump.friend","classroom.wave.friend:eat","-classroom.read.friend:read","living.build.friend.ball","-living.wave.friend.puzzle+ball","porch.wave.friend","living.wave.parents","classroom.wave.friend","bed-moon"],
+  "memory-loss":      ["park.wave.one","living.build.one.train","-living.wave.one.shoes+backpack","porch.wave.one","-porch.sad..","living.sad.parents","-living.calm.parents","living.read.one","park.calm..","-porch.wave.one","-living.build.one.basket","kitchen.eat.one","bedroom.sad.parent.teddy","-park.jump.one","bedroom.sleep.one"],
+  "dentist":          ["porch.wave.parents","bathroom.brush..","-porch.sad..","living.sad.parent","-living.wave.parents","-bathroom.brush.parent","bedroom.wave..teddy","porch.wave..","dentist-hello","dentist-room","dentist-breath","dentist-count","dentist-done","-porch.jump.parents","bed-moon"],
+  "first-day":        ["living.jump..backpack","porch.wave..backpack","-porch.sad..backpack","porch.wave.parents","classroom.wave.parents","classroom.calm..backpack","classroom.wave.teacher","-classroom.wave..puzzle+blocks","classroom.wave.friend:build","-classroom.build.friend:build","classroom.calm..","-classroom.wave.teacher","classroom.jump.parents","living.jump.parents","bed-moon"],
+  "saying-sorry":     ["living.build.friend:build","-living.upset.friend:upset.blocks","living.upset..blocks","-living.sad.friend:sad.blocks","living.sad..","-living.calm..","living.wave.parents","-living.wave.friend:sad","living.wave.friend.blocks","-living.build.friend:build","living.build.friend:build.basket","-living.wave.friend","porch.jump..","-living.wave.both","bed-moon"],
+  "new-baby":         ["living.jump..baby","-living.upset..baby","living.wave.both.baby","-living.build.parent.baby","living.upset..","-living.sad.parents","living.wave.parents.baby","bedroom.wave.parent2","park.calm..","living.wave.parent.puzzle+blocks","-living.build.parent.basket","living.calm..baby","-living.wave.parents","living.jump.both.baby","bedroom.sleep..baby"],
+  "screen-time":      ["living.wave..tablet","living.wave.parents.tablet","-living.wave..tablet","-living.wave.parent.tablet","living.upset.parent2.tablet","-living.upset.parents","living.sad.parent.tablet","-living.calm..","living.jump..tablet","-living.wave..puzzle+blocks","living.build..","park.wave.parent.ball","living.jump.parents","-park.jump..","bed-moon"]
 };
-var CUSTOM_IMGS = ["rainbow-wave","bubbles","parents-hug","feelings-pout","calm-breath","friends","blocks-table","puzzle","listening","proud-star","dance-clean","highfive","door-wave","rainbow-wave","bubbles"];
+var CUSTOM_IMGS = ["porch.jump..","-porch.wave..","living.wave.parents","-living.upset..","park.calm..","porch.wave.friend","living.build..","-living.sad..","living.wave.parent2","-living.jump..","living.build..blocks","living.jump.parents","park.jump..","-porch.wave.friend","-park.wave.."];
 function pageImgKey(topicKey, beatIndex) {
   var list = TOPIC_IMGS[topicKey] || CUSTOM_IMGS;
   return list[beatIndex % list.length];
@@ -502,6 +622,8 @@ function pickKidImg(wanted) {
   var insist = wanted.slice(-1) === "!";
   if (insist) wanted = wanted.slice(0, -1);
   wantedLater.shift();
+  /* Story pages name their own scene, so they always get exactly that one. */
+  if (sceneOf(wanted) && sceneOf(wanted).spec || pagesPlaced < 15 && SCENES[wanted]) { pagesPlaced += 1; return { img: sceneArt(wanted), view: 0 }; }
   var keys = ALL_PICTURES, next = NEXT_BEST[wanted] || [], kind = KEY_CATEGORY[wanted];
   return choosePicture(keys.map(function (k) { return sceneArt(k); }), function (i) {
     var k = keys[i];
