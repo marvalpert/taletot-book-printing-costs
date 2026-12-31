@@ -788,7 +788,7 @@ function startPage() {
   makeSample();
   $("sampleStrip").innerHTML = [0, 1, 2, 4, 9, 10, 11, 15].map(function (i) {
     var p = samplePages[i];
-    return '<button type="button" class="leaf" data-page="' + i + '"><span class="leaf-art"></span><span class="leaf-words">' + esc(p.cover ? p.title : p.text) + "</span></button>";
+    return '<button type="button" class="leaf" data-page="' + i + '"><span class="leaf-art"></span><span class="leaf-words">' + esc(keepLastTwo(p.cover ? p.title : p.text)) + "</span></button>";
   }).join("");
   $("sampleStrip").querySelectorAll(".leaf").forEach(function (b) { showArt(b.firstChild, samplePages[+b.dataset.page], "", 480); });
   $("castStrip").innerHTML = CAST_SHEETS.map(function (c) {

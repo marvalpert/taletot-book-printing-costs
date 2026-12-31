@@ -4,8 +4,8 @@ TaleTot makes a free 20-page picture book with a child's name in it. A parent
 answers a few questions, picks one of 18 stories, and downloads a PDF to print.
 By Marv Alpert. Live at https://caregiversinfo.com/kidsbook/
 
-- `app/` is the TaleTot 4 preview, copied December 29, 2026. It matches the live 4.9 code, except that the
-  pictures are packed into `app/pics/` and it allows 50 books a day instead of 1.
+- `app/` is the TaleTot 4 preview, version 4.17, December 31, 2026. It is newer than the live 4.16. The
+  pictures are packed into `app/pics/`, and it allows 50 books a day instead of 1.
 - `samples/` shows every page of three finished books, with made-up children.
 - `PRINTING-COSTS.md` compares printers and prices.
 - `art/cast/` has the cast sheets. The rest of `art/` is older drawings the app does not use.
